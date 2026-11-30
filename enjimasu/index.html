@@ -238,6 +238,29 @@
   .ps-navbar{ width:100%; max-width:420px; display:flex; align-items:center; justify-content:space-between; padding:14px 8px max(16px, env(safe-area-inset-bottom)); flex-shrink:0; gap:10px; min-height:64px; }
   .ps-final-btns{ display:flex; gap:10px; width:100%; justify-content:center; opacity:0; transition:opacity .6s ease; }
   .ps-final-btns.show{ opacity:1; }
+
+  /* ===================== BGM ===================== */
+  .btn-music{
+    font-family:var(--serif); font-size:16px; letter-spacing:0.14em; color:var(--void-deep);
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold));
+    border:none; padding:15px 40px; border-radius:999px; cursor:pointer;
+    box-shadow:0 10px 30px rgba(201,161,74,0.3), inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .btn-music:active{ transform:scale(0.97); }
+  .btn-quiet{
+    margin-top:12px; font-size:12.5px; letter-spacing:0.1em; color:var(--cream);
+    background:none; border:1px solid var(--panel-edge); padding:10px 28px; border-radius:999px; cursor:pointer;
+  }
+  #bgmToggle{
+    position:absolute; z-index:30; top:max(14px, env(safe-area-inset-top)); right:14px;
+    width:36px; height:36px; border-radius:50%; border:1px solid var(--panel-edge);
+    background:rgba(7,5,9,0.55); color:var(--gold-bright); font-size:14px; cursor:pointer;
+    display:none; align-items:center; justify-content:center;
+  }
+  #bgmToggle.on{ display:flex; }
+  #bgmToggle.muted{ color:var(--muted); }
+  .topbar{ padding-right:60px !important; }
+  .credit{ font-size:10.5px; color:var(--muted); letter-spacing:0.08em; opacity:0.8; }
 </style>
 </head>
 <body>
@@ -251,9 +274,11 @@
       <div class="eyebrow">劇場型こころエンタメ・大人の絵本</div>
       <h1 class="cover-title">今夜、<br>あなたは誰を<br>演じますか</h1>
       <div class="cover-sub">5つの役から選ぶ、ひと夜の物語</div>
-      <button class="btn-open" id="btnOpenBook">本を開く</button>
+      <button class="btn-music" id="btnOpenMusic">♪ 音楽と一緒に読む</button>
+      <button class="btn-quiet" id="btnOpenBook">音楽なしで読む</button>
       <div class="cover-note">なりたい私になっていい。でも、光っていない夜の私を責めなくていい。</div>
       <a href="../yuwa-world.html" style="margin-top:16px;font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:0.06em">← この世界へ戻る</a>
+      <div class="credit" style="margin-top:12px">音楽：Peritune</div>
     </div>
   </section>
 
@@ -318,7 +343,10 @@
       <button class="btn-gold" id="btnAnotherRole">別の役を選ぶ</button>
       <button class="btn-ghost" id="btnToTitle">タイトルへ戻る</button>
     </div>
+    <div class="credit" style="text-align:center;padding:0 0 max(14px, env(safe-area-inset-bottom))">音楽：Peritune</div>
   </section>
+
+  <button id="bgmToggle" aria-label="音楽のオン・オフ">♪</button>
 
   <div id="drawer">
     <div class="drawer-panel">
@@ -555,6 +583,77 @@ const POSTSHOW = [
    lines:["オルフェは、銀の仮面の奥で微笑む。","「さて――」","劇場の奥で、次の衣装部屋に灯りがともる。"],
    finalLine:"「次は、どんなあなたを演じてみましょうか？」"},
 ];
+/* =========================================================
+   BGM（音楽：Peritune）
+   ① 表紙〜プロローグ：Moonlit Overture を1回
+   ② 本編（役を選んだところ）から：Music-box Gentle2 をループ
+   ③ 終演後のオルフェ：②を止めて Moonlit Overture をもう1回
+   音量は VOL_1 / VOL_2 で調整（0〜1）
+   ========================================================= */
+const BGM_1 = "audio/cand1_moonlit_overture.mp3";
+const BGM_2 = "audio/cand2_musicbox_gentle2.mp3";
+const VOL_1 = 0.30;
+const VOL_2 = 0.22;
+
+const bgm = {
+  ctx:null, tracks:{}, wanted:false, muted:false, current:null,
+  init(){
+    if(this.ctx) return;
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AC();
+      [["one",BGM_1,VOL_1,false],["two",BGM_2,VOL_2,true]].forEach(([k,src,vol,loop])=>{
+        const el = new Audio(src); el.loop = loop; el.preload = "auto";
+        el.setAttribute("playsinline",""); el.crossOrigin = "anonymous";
+        const node = this.ctx.createMediaElementSource(el);
+        const gain = this.ctx.createGain(); gain.gain.value = 0;
+        node.connect(gain).connect(this.ctx.destination);
+        this.tracks[k] = {el, gain, vol};
+      });
+    }catch(e){ this.ctx = null; }
+  },
+  fadeTo(t, v, sec){
+    const g = t.gain.gain, now = this.ctx.currentTime;
+    g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(v, now + sec);
+  },
+  play(k, fromStart){
+    if(!this.ctx || !this.wanted) return;
+    if(this.ctx.state === "suspended") this.ctx.resume();
+    Object.keys(this.tracks).forEach(o=>{ if(o!==k) this.stop(o); });
+    const t = this.tracks[k];
+    if(fromStart) t.el.currentTime = 0;
+    t.el.play().catch(()=>{});
+    this.fadeTo(t, this.muted ? 0 : t.vol, 1.5);
+    this.current = k;
+  },
+  stop(k){
+    const t = this.tracks[k]; if(!t || !this.ctx) return;
+    this.fadeTo(t, 0, 1.2);
+    setTimeout(()=>{ if(this.current !== k) t.el.pause(); }, 1300);
+    if(this.current === k) this.current = null;
+  },
+  stopAll(){ Object.keys(this.tracks).forEach(k=>this.stop(k)); },
+  toggle(){
+    if(!this.ctx){ this.init(); }
+    if(!this.wanted){ this.wanted = true; this.muted = false; this.play(sceneTrack(), true); }
+    else{
+      this.muted = !this.muted;
+      Object.values(this.tracks).forEach(t=>{ if(this.current && t===this.tracks[this.current]) this.fadeTo(t, this.muted?0:t.vol, 0.6); });
+    }
+    updateBgmBtn();
+  }
+};
+function sceneTrack(){
+  if(postshow && postshow.classList.contains("show")) return "one";
+  return phase === "route" ? "two" : "one";
+}
+function updateBgmBtn(){
+  const b = document.getElementById("bgmToggle");
+  const playing = bgm.wanted && !bgm.muted;
+  b.textContent = playing ? "♪" : "♪̸";
+  b.classList.toggle("muted", !playing);
+}
+
 let idx = 0;
 let chosen = null; // 0,1,2 のいずれか
 let psIdx = 0;
@@ -737,6 +836,7 @@ function psPrev(){ if(psIdx > 0){ psIdx--; psRender(); } }
 $("btnToPostshow").onclick = ()=>{
   finale.classList.remove("show");
   postshow.classList.add("show");
+  bgm.play("one", true);
   psIdx = 0; psRender();
 };
 psBtnNext.onclick = psNext;
@@ -751,6 +851,7 @@ function backToCover(){
   roleSelect.classList.remove("show");
   cover.classList.remove("hide");
   chosen = null; currentRoute = null; phase = "prologue";
+  bgm.stopAll(); $("bgmToggle").classList.remove("on");
 }
 function backToRoleSelect(){
   postshow.classList.remove("show");
@@ -816,6 +917,7 @@ function resumeProgress(){
   if(!data) return;
   cover.classList.add("hide");
   reader.classList.add("show");
+  $("bgmToggle").classList.add("on"); updateBgmBtn();
   phase = data.phase;
   currentRoute = data.currentRoute;
   CURRENT_PAGES = phase === "route" ? ROUTES[currentRoute].pages : PROLOGUE_PAGES;
@@ -838,13 +940,19 @@ function setupContinueButton(){
 }
 setupContinueButton();
 
-$("btnOpenBook").onclick = ()=>{
+function openBook(withMusic){
   clearProgress();
+  if(withMusic){ bgm.init(); bgm.wanted = true; bgm.muted = false; bgm.play("one", true); }
+  else { bgm.wanted = false; bgm.stopAll(); }
+  $("bgmToggle").classList.add("on"); updateBgmBtn();
   cover.classList.add("hide");
   reader.classList.add("show");
   phase = "prologue"; CURRENT_PAGES = PROLOGUE_PAGES;
   idx = 0; chosen = null; render();
-};
+}
+$("btnOpenBook").onclick = ()=> openBook(false);
+$("btnOpenMusic").onclick = ()=> openBook(true);
+$("bgmToggle").onclick = ()=> bgm.toggle();
 
 const roleSelect = $("roleSelect");
 function showRoleSelect(){
@@ -872,6 +980,7 @@ function startRoute(routeId){
   if(!route) return;
   currentRoute = routeId;
   phase = "route";
+  bgm.play("two", true);
   CURRENT_PAGES = route.pages;
   idx = 0; chosen = null;
   roleSelect.classList.remove("show");
