@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フィンの部屋｜Yuwa Entertainment</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night1:#0b0f2e; --night2:#1a1446; --night3:#2b1d5c;
+    --gold:#f3d9a4; --text:#eef0ff; --sub:#b9bde6;
+    --pink:#ff9ccf; --teal:#5fe3d6; --blue:#7aa8ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Zen Maru Gothic",sans-serif;color:var(--text);
+    background:linear-gradient(180deg,var(--night1) 0%,var(--night2) 55%,var(--night3) 100%);
+    min-height:100vh;overflow:hidden;
+  }
+  #stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+
+  main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:40px 24px}
+
+  .eyebrow{font-size:.78rem;letter-spacing:.25em;color:var(--gold);opacity:.8}
+  h1{font-family:"Shippori Mincho",serif;font-size:1.6rem;color:var(--gold);margin:6px 0 22px;
+    text-shadow:0 0 16px rgba(243,217,164,.35)}
+
+  /* 眠っているフィン */
+  .fin{position:relative;width:min(78vw,320px);aspect-ratio:1/1;margin-bottom:26px}
+  .fin img{width:100%;height:100%;object-fit:cover;border-radius:50%;
+    -webkit-mask-image:radial-gradient(circle,#000 58%,transparent 72%);
+            mask-image:radial-gradient(circle,#000 58%,transparent 72%);
+    animation:breathe 6s ease-in-out infinite;filter:brightness(.72) saturate(.8);
+    transition:filter 1.4s ease}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+  .zzz{position:absolute;right:6%;top:4%;font-family:"Shippori Mincho",serif;color:var(--sub);pointer-events:none}
+  .zzz span{position:absolute;opacity:0;animation:zz 4.5s ease-in-out infinite}
+  .zzz span:nth-child(2){animation-delay:1.5s;font-size:1.2em}
+  .zzz span:nth-child(3){animation-delay:3s;font-size:1.45em}
+  @keyframes zz{0%{opacity:0;transform:translate(0,0)}25%{opacity:.8}100%{opacity:0;transform:translate(26px,-46px)}}
+
+  .words{font-family:"Shippori Mincho",serif;font-size:1.08rem;line-height:2.1;color:#fff}
+  .ask{margin-top:18px;font-family:"Shippori Mincho",serif;color:var(--gold);font-size:1.05rem}
+
+  button{margin-top:22px;width:min(100%,300px);padding:16px;border:none;border-radius:999px;
+    font-size:1.05rem;font-weight:700;font-family:inherit;color:var(--night1);cursor:pointer;
+    background:linear-gradient(135deg,var(--teal),var(--pink));box-shadow:0 0 22px rgba(255,156,207,.35)}
+  button:disabled{opacity:.7}
+  .back{display:inline-block;margin-top:22px;font-size:.82rem;color:var(--sub);text-decoration:none}
+
+  /* 起こしたときの演出：色が広がる */
+  #bloom{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;
+    background:radial-gradient(circle at 50% 42%,rgba(95,227,214,.95),rgba(255,156,207,.75) 35%,rgba(122,168,255,.55) 60%,rgba(11,15,46,0) 85%);
+    transform:scale(.2);transition:opacity 1.2s ease,transform 1.6s ease}
+  .waking #bloom{opacity:1;transform:scale(1.6)}
+  .waking .fin img{filter:brightness(1.15) saturate(1.3);animation:none;transform:scale(1.08)}
+  .waking .zzz{display:none}
+  .wake-line{position:fixed;left:0;right:0;top:50%;z-index:6;text-align:center;opacity:0;
+    font-family:"Shippori Mincho",serif;font-size:1.2rem;color:#fff;text-shadow:0 0 14px rgba(0,0,0,.4);
+    transition:opacity .8s ease .5s}
+  .waking .wake-line{opacity:1}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="bloom"></div>
+<p class="wake-line">……おぬし、よう来たな。</p>
+
+<main>
+  <p class="eyebrow">YUWA ENTERTAINMENT</p>
+  <h1>フィンの部屋</h1>
+
+  <div class="fin">
+    <!-- 眠っているフィンの絵：fin-room/images/fin-sleep.jpg を置くと自動で切り替わります -->
+    <img id="finImg" src="images/fin-sleep.jpg" alt="眠っている竜のフィン"
+      onerror="this.onerror=null;this.src='../ryubou-session/images/fin.jpg'">
+    <div class="zzz"><span>z</span><span>z</span><span>z</span></div>
+  </div>
+
+  <p class="words">竜紡師フィンは、いま夢の中。<br>あなたの物語を紡ぐ、その日まで。</p>
+  <p class="ask">起こしますか？</p>
+
+  <button id="wake">フィンを起こす</button>
+  <a class="back" href="../yuwa-world.html">← この世界へ戻る</a>
+</main>
+
+<script>
+  const LP_URL = "https://yuwa-bloom-realm.github.io/yuwa-world/ryubou-session/?from=fin-room";
+
+  (function(){
+    const box = document.getElementById("stars");
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement("div");
+      const size = Math.random() * 2 + 0.6;
+      s.className = "star";
+      s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*4}s`;
+      box.appendChild(s);
+    }
+  })();
+
+  document.getElementById("wake").addEventListener("click", (e) => {
+    e.target.disabled = true;
+    document.body.classList.add("waking");
+    setTimeout(() => { location.href = LP_URL; }, 2200);
+  });
+
+  // LPから戻ってきたとき、演出が残らないように
+  window.addEventListener("pageshow", () => {
+    document.body.classList.remove("waking");
+    document.getElementById("wake").disabled = false;
+  });
+</script>
+<script data-goatcounter="https://yuwa-entertainment.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
