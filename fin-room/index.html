@@ -13,32 +13,38 @@
     --night1:#0b0f2e; --night2:#1a1446; --night3:#2b1d5c;
     --gold:#f3d9a4; --text:#eef0ff; --sub:#b9bde6;
     --pink:#ff9ccf; --teal:#5fe3d6; --blue:#7aa8ff;
+    --card:rgba(255,255,255,0.06); --line:rgba(255,255,255,0.14);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
+  html{background:#1a1446}
   body{
-    font-family:"Zen Maru Gothic",sans-serif;color:var(--text);
+    font-family:"Zen Maru Gothic",sans-serif;color:var(--text);line-height:1.9;
     background:linear-gradient(180deg,var(--night1) 0%,var(--night2) 55%,var(--night3) 100%);
-    min-height:100vh;overflow:hidden;
+    background-attachment:fixed;min-height:100vh;overflow-x:hidden;
   }
   #stars{position:fixed;inset:0;pointer-events:none;z-index:0}
   .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 4s ease-in-out infinite}
   @keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+  .mincho{font-family:"Shippori Mincho",serif}
 
-  main{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;
-    align-items:center;justify-content:center;text-align:center;padding:40px 24px}
+  .step{display:none;position:relative;z-index:1;min-height:100vh;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:40px 24px;
+    max-width:520px;margin:0 auto;animation:fadein 1s ease}
+  .step.on{display:flex}
+  @keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
   .eyebrow{font-size:.78rem;letter-spacing:.25em;color:var(--gold);opacity:.8}
   h1{font-family:"Shippori Mincho",serif;font-size:1.6rem;color:var(--gold);margin:6px 0 22px;
     text-shadow:0 0 16px rgba(243,217,164,.35)}
 
-  /* 眠っているフィン */
-  .fin{position:relative;width:min(78vw,320px);aspect-ratio:1/1;margin-bottom:26px}
+  /* フィン */
+  .fin{position:relative;width:min(70vw,300px);aspect-ratio:1/1;margin-bottom:24px}
+  .fin.small{width:min(42vw,170px);margin:0 auto 14px}
   .fin img{width:100%;height:100%;object-fit:cover;border-radius:50%;
     -webkit-mask-image:radial-gradient(circle,#000 58%,transparent 72%);
-            mask-image:radial-gradient(circle,#000 58%,transparent 72%);
-    animation:breathe 6s ease-in-out infinite;filter:brightness(.72) saturate(.8);
-    transition:filter 1.4s ease}
+            mask-image:radial-gradient(circle,#000 58%,transparent 72%)}
+  .fin.sleep img{animation:breathe 6s ease-in-out infinite;filter:brightness(.72) saturate(.8)}
+  .fin.awake img{filter:brightness(1.05) saturate(1.15)}
   @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
   .zzz{position:absolute;right:6%;top:4%;font-family:"Shippori Mincho",serif;color:var(--sub);pointer-events:none}
   .zzz span{position:absolute;opacity:0;animation:zz 4.5s ease-in-out infinite}
@@ -46,76 +52,232 @@
   .zzz span:nth-child(3){animation-delay:3s;font-size:1.45em}
   @keyframes zz{0%{opacity:0;transform:translate(0,0)}25%{opacity:.8}100%{opacity:0;transform:translate(26px,-46px)}}
 
-  .words{font-family:"Shippori Mincho",serif;font-size:1.08rem;line-height:2.1;color:#fff}
+  .words{font-family:"Shippori Mincho",serif;font-size:1.06rem;line-height:2.1;color:#fff}
+  .fin-say{font-family:"Shippori Mincho",serif;font-size:1.05rem;line-height:2.1;color:#fff;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;white-space:pre-line}
   .ask{margin-top:18px;font-family:"Shippori Mincho",serif;color:var(--gold);font-size:1.05rem}
 
-  button{margin-top:22px;width:min(100%,300px);padding:16px;border:none;border-radius:999px;
-    font-size:1.05rem;font-weight:700;font-family:inherit;color:var(--night1);cursor:pointer;
+  .btn{display:block;margin:22px auto 0;width:min(100%,300px);padding:16px;border:none;border-radius:999px;
+    font-size:1.05rem;font-weight:700;font-family:inherit;color:var(--night1);cursor:pointer;text-decoration:none;
     background:linear-gradient(135deg,var(--teal),var(--pink));box-shadow:0 0 22px rgba(255,156,207,.35)}
-  button:disabled{opacity:.7}
-  .back{display:inline-block;margin-top:22px;font-size:.82rem;color:var(--sub);text-decoration:none}
+  .btn:disabled{opacity:.6}
+  .btn.ghost{background:none;border:1px solid var(--gold);color:var(--gold);box-shadow:none;font-weight:500}
+  .back{display:inline-block;margin-top:20px;font-size:.82rem;color:var(--sub);text-decoration:none;background:none;border:none;font-family:inherit;cursor:pointer}
 
-  /* 起こしたときの演出：色が広がる */
+  /* 生年月日 */
+  .birth{margin-top:20px;width:min(100%,300px)}
+  .birth label{display:block;font-size:.9rem;color:var(--sub);margin-bottom:6px}
+  .birth input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(255,255,255,.92);color:#1d1840;font-size:16px;font-family:inherit;text-align:center}
+  .safe{margin-top:8px;font-size:.75rem;color:var(--sub)}
+  .msg{margin-top:10px;font-size:.88rem;color:var(--pink);min-height:1.3em}
+
+  /* 起こす演出 */
   #bloom{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;
     background:radial-gradient(circle at 50% 42%,rgba(95,227,214,.95),rgba(255,156,207,.75) 35%,rgba(122,168,255,.55) 60%,rgba(11,15,46,0) 85%);
     transform:scale(.2);transition:opacity 1.2s ease,transform 1.6s ease}
-  .waking #bloom{opacity:1;transform:scale(1.6)}
-  .waking .fin img{filter:brightness(1.15) saturate(1.3);animation:none;transform:scale(1.08)}
-  .waking .zzz{display:none}
-  .wake-line{position:fixed;left:0;right:0;top:50%;z-index:6;text-align:center;opacity:0;
-    font-family:"Shippori Mincho",serif;font-size:1.2rem;color:#fff;text-shadow:0 0 14px rgba(0,0,0,.4);
-    transition:opacity .8s ease .5s}
-  .waking .wake-line{opacity:1}
+  #bloom.go{opacity:1;transform:scale(1.6)}
+  #bloom.out{opacity:0;transform:scale(2);transition:opacity 1.4s ease,transform 1.4s ease}
+
+  /* 星空の景色 */
+  .scene{position:relative;width:100%;aspect-ratio:4/5;border-radius:22px;overflow:hidden;
+    border:1px solid var(--line);box-shadow:0 0 30px rgba(196,160,255,.25);margin-bottom:8px}
+  .scene canvas,.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .scene-cap{position:absolute;left:0;right:0;bottom:14px;font-family:"Shippori Mincho",serif;
+    font-size:.9rem;color:#fff;text-shadow:0 0 10px rgba(0,0,0,.6)}
+  .reads{width:100%;margin-top:18px;display:flex;flex-direction:column;gap:12px;text-align:left}
+  .read{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;
+    opacity:0;transform:translateY(8px);transition:all .9s ease}
+  .read.show{opacity:1;transform:none}
+  .read .k{font-size:.75rem;letter-spacing:.15em;color:var(--sub)}
+  .read .n{font-family:"Shippori Mincho",serif;font-size:1.1rem;color:#fff;display:flex;align-items:center;gap:8px}
+  .read .n i{width:14px;height:14px;border-radius:50%;display:inline-block;box-shadow:0 0 10px currentColor}
+  .read .t{font-family:"Shippori Mincho",serif;font-size:.95rem;color:var(--text);margin-top:4px}
+  .closing{width:100%;margin-top:22px;opacity:0;transition:opacity 1.2s ease}
+  .closing.show{opacity:1}
+  .next-note{margin-top:14px;font-size:.82rem;color:var(--sub)}
+  #s-result{justify-content:flex-start;padding-top:36px;padding-bottom:60px}
 </style>
 </head>
 <body>
 <div id="stars"></div>
 <div id="bloom"></div>
-<p class="wake-line">……おぬし、よう来たな。</p>
 
-<main>
+<!-- ① 眠っているフィン -->
+<section class="step on" id="s-sleep">
   <p class="eyebrow">YUWA ENTERTAINMENT</p>
   <h1>フィンの部屋</h1>
-
-  <div class="fin">
-    <!-- 眠っているフィンの絵：fin-room/images/fin-sleep.jpg を置くと自動で切り替わります -->
-    <img id="finImg" src="images/fin-sleep.jpg" alt="眠っている竜のフィン"
-      onerror="this.onerror=null;this.src='../ryubou-session/images/fin.jpg'">
+  <div class="fin sleep">
+    <img class="finImg" data-src="images/fin-sleep.jpg" alt="眠っている竜のフィン">
     <div class="zzz"><span>z</span><span>z</span><span>z</span></div>
   </div>
-
   <p class="words">竜紡師フィンは、いま夢の中。<br>あなたの物語を紡ぐ、その日まで。</p>
   <p class="ask">起こしますか？</p>
-
-  <button id="wake">フィンを起こす</button>
+  <button class="btn" id="wake">フィンを起こす</button>
   <a class="back" href="../yuwa-world.html">← この世界へ戻る</a>
-</main>
+</section>
 
+<!-- ② 起きたフィン：生年月日 -->
+<section class="step" id="s-birth">
+  <div class="fin small awake"><img class="finImg" data-src="images/fin-awake.jpg" alt="目を覚ました竜のフィン"></div>
+  <p class="fin-say">……ふぁ。おぬし、よう来たな。
+わしは星紡術（ほしつむぎじゅつ）の竜、フィンじゃ。
+おぬしが生まれた日の空を、
+ひとつ、見せてやろう。</p>
+  <div class="birth">
+    <label for="birth">生まれた日を教えておくれ</label>
+    <input type="date" id="birth" min="1920-01-01" max="2025-12-31">
+    <p class="safe">入力した生年月日は、どこにも送られません</p>
+    <p class="msg" id="msg"></p>
+  </div>
+  <button class="btn" id="see">星空を見せてもらう</button>
+</section>
+
+<!-- ②' 支度中（データ準備前） -->
+<section class="step" id="s-wait">
+  <div class="fin small awake"><img class="finImg" data-src="images/fin-awake.jpg" alt="竜のフィン"></div>
+  <p class="fin-say">……ふぁ。おぬし、よう来たな。
+じゃが、すまんの。
+いまは星を読む支度の最中なのじゃ。
+もう少ししたら、また来ておくれ。</p>
+  <a class="back" href="../yuwa-world.html">← この世界へ戻る</a>
+</section>
+
+<!-- ③ 生まれた日の星空 -->
+<section class="step" id="s-result">
+  <p class="eyebrow">あなたが生まれた日の空</p>
+  <h1 id="r-date" style="font-size:1.25rem;margin-bottom:16px"></h1>
+  <div class="scene" id="scene">
+    <canvas id="sky"></canvas>
+    <p class="scene-cap" id="scene-cap"></p>
+  </div>
+
+  <div class="reads">
+    <div class="read" id="r1"><div class="k">年 ── 空</div><div class="n"><i></i><span></span></div><div class="t"></div></div>
+    <div class="read" id="r2"><div class="k">月 ── 風と星の巡り</div><div class="n"><i></i><span></span></div><div class="t"></div></div>
+    <div class="read" id="r3"><div class="k">日 ── 星</div><div class="n"><i></i><span></span></div><div class="t"></div></div>
+  </div>
+
+  <div class="closing" id="closing">
+    <div class="fin small awake"><img class="finImg" data-src="images/fin-awake.jpg" alt="竜のフィン"></div>
+    <p class="fin-say" id="closing-text"></p>
+    <a class="btn ghost" id="toLP" href="#">竜紡師ゆわのセッションを見る</a>
+    <p class="next-note">この空の続きを、ゆわが物語にして紡ぎます</p>
+    <button class="back" id="again">もう一度、ほかの日を見る</button><br>
+    <a class="back" href="../yuwa-world.html">← この世界へ戻る</a>
+  </div>
+</section>
+
+<script src="hoshi-data.js"></script>
 <script>
   const LP_URL = "https://yuwa-bloom-realm.github.io/yuwa-world/ryubou-session/?from=fin-room";
+  const FALLBACK_IMG = "../ryubou-session/images/fin.jpg";   // ちゃぴぴの絵が届くまでの仮
+  const TEST = new URLSearchParams(location.search).has("test");
+  const READY = (typeof HOSHI_READY !== "undefined" && HOSHI_READY) || TEST;
 
+  /* フィンの絵：images/ に置けば自動で切り替わる。なければ仮の絵 */
+  document.querySelectorAll(".finImg").forEach(img=>{
+    img.onerror = ()=>{ img.onerror=null; img.src=FALLBACK_IMG; };
+    img.src = img.dataset.src;
+  });
+
+  /* 星 */
   (function(){
-    const box = document.getElementById("stars");
-    for (let i = 0; i < 80; i++) {
-      const s = document.createElement("div");
-      const size = Math.random() * 2 + 0.6;
-      s.className = "star";
-      s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*4}s`;
+    const box=document.getElementById("stars");
+    for(let i=0;i<80;i++){
+      const s=document.createElement("div"), size=Math.random()*2+0.6;
+      s.className="star";
+      s.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*4}s`;
       box.appendChild(s);
     }
   })();
 
-  document.getElementById("wake").addEventListener("click", (e) => {
-    e.target.disabled = true;
-    document.body.classList.add("waking");
-    setTimeout(() => { location.href = LP_URL; }, 2200);
-  });
+  function show(id){
+    document.querySelectorAll(".step").forEach(s=>s.classList.toggle("on", s.id===id));
+    window.scrollTo(0,0);
+  }
 
-  // LPから戻ってきたとき、演出が残らないように
-  window.addEventListener("pageshow", () => {
-    document.body.classList.remove("waking");
-    document.getElementById("wake").disabled = false;
-  });
+  /* ① 起こす */
+  const bloom=document.getElementById("bloom");
+  document.getElementById("wake").onclick = e=>{
+    e.target.disabled=true;
+    bloom.className="go";
+    setTimeout(()=>{ show(READY ? "s-birth" : "s-wait"); bloom.className="out"; }, 1500);
+    setTimeout(()=>{ bloom.className=""; e.target.disabled=false; }, 3000);
+  };
+
+  /* ② 生年月日 → ③ 星空 */
+  document.getElementById("see").onclick = ()=>{
+    const v=document.getElementById("birth").value, msg=document.getElementById("msg");
+    if(!v){ msg.textContent="生まれた日を入れておくれ"; return; }
+    msg.textContent="";
+    const [y,m,d]=v.split("-").map(Number);
+    const r1=HOSHI.sora(y), r2=HOSHI.kaze(m), r3=HOSHI.hoshi(d);
+
+    document.getElementById("r-date").textContent=`${y}年${m}月${d}日`;
+    show("s-result");
+    drawScene(r1,r2,r3,y*10000+m*100+d);
+
+    [[r1,"r1"],[r2,"r2"],[r3,"r3"]].forEach(([r,id],i)=>{
+      const el=document.getElementById(id);
+      el.querySelector(".n span").textContent=r.name;
+      el.querySelector(".n i").style.background=r.color;
+      el.querySelector(".n i").style.color=r.color;
+      el.querySelector(".t").textContent=r.text;
+      el.classList.remove("show");
+      setTimeout(()=>el.classList.add("show"), 900+i*900);
+    });
+    const cl=document.getElementById("closing");
+    cl.classList.remove("show");
+    document.getElementById("closing-text").textContent =
+      (HOSHI.closing ? HOSHI.closing(r1,r2,r3) : "");
+    setTimeout(()=>cl.classList.add("show"), 3900);
+  };
+
+  document.getElementById("again").onclick=()=>{ show("s-birth"); };
+  document.getElementById("toLP").href = LP_URL;
+
+  /* 景色を描く：空（年）のグラデーション＋風（月）の流れ＋星（日）の光 */
+  function drawScene(sora,kaze,hoshi,seed){
+    const scene=document.getElementById("scene"), cv=document.getElementById("sky");
+    const old=scene.querySelector("img.sora-img"); if(old) old.remove();
+    document.getElementById("scene-cap").textContent=`${sora.name}　×　${kaze.name}　×　${hoshi.name}`;
+    if(sora.img){ // マル／ちゃぴぴの絵があればそれを使う
+      const im=document.createElement("img"); im.className="sora-img"; im.src=sora.img; im.alt=sora.name;
+      scene.insertBefore(im, cv);
+    }
+    const W=cv.width=600, H=cv.height=750, c=cv.getContext("2d");
+    let s=seed; const rnd=()=>{ s=(s*9301+49297)%233280; return s/233280; };
+    c.clearRect(0,0,W,H);
+    if(!sora.img){
+      const g=c.createLinearGradient(0,0,0,H);
+      g.addColorStop(0,"#070a22"); g.addColorStop(.55,sora.color); g.addColorStop(1,"#120d2e");
+      c.fillStyle=g; c.fillRect(0,0,W,H);
+    }
+    // 風の流れ
+    c.globalAlpha=.35; c.strokeStyle=kaze.color; c.lineWidth=2;
+    for(let i=0;i<7;i++){
+      const y0=H*(.2+rnd()*.6);
+      c.beginPath(); c.moveTo(-20,y0);
+      c.bezierCurveTo(W*.3,y0-60+rnd()*120, W*.7,y0-60+rnd()*120, W+20,y0-40+rnd()*80);
+      c.stroke();
+    }
+    // 小さな星
+    c.globalAlpha=1;
+    for(let i=0;i<140;i++){
+      const x=rnd()*W, y=rnd()*H*.85, r=rnd()*1.6+.3;
+      c.fillStyle=`rgba(255,255,255,${.3+rnd()*.7})`; c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill();
+    }
+    // その人の星
+    const sx=W*(.3+rnd()*.4), sy=H*(.22+rnd()*.2);
+    const glow=c.createRadialGradient(sx,sy,0,sx,sy,90);
+    glow.addColorStop(0,"#ffffff"); glow.addColorStop(.12,hoshi.color); glow.addColorStop(1,"rgba(0,0,0,0)");
+    c.fillStyle=glow; c.beginPath(); c.arc(sx,sy,90,0,Math.PI*2); c.fill();
+    // 草原のシルエット
+    c.fillStyle="#0a0b1f"; c.beginPath(); c.moveTo(0,H);
+    for(let x=0;x<=W;x+=20) c.lineTo(x, H*.88 - Math.sin(x/90+seed%7)*14 - rnd()*6);
+    c.lineTo(W,H); c.closePath(); c.fill();
+  }
 </script>
 <script data-goatcounter="https://yuwa-entertainment.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
