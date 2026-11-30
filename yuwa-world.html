@@ -701,9 +701,11 @@ const AREAS = [
     links:[{t:"30秒リセット",u:"https://yuwa-bloom-realm.github.io/30sec-reset/reset30.html?from=world"},
            {t:"短い音声",u:""},{t:"眠る前の言葉",u:""},{t:"呼吸・瞑想",u:""}] },
 
-  { no:"08", name:"ゆわに会える部屋", x:87, y:47, open:false,
+  { no:"08", name:"ゆわに会える部屋", x:87, y:47, open:true,
     lead:"もっと深く話したい人のための場所。",
-    items:["個別カウンセリング","対話セッション","少人数の特別体験"] },
+    items:["竜紡師ゆわのヒーリングセッション","個別カウンセリング","対話セッション","少人数の特別体験"],
+    links:[{t:"竜紡師ゆわのヒーリングセッション",u:"https://yuwa-bloom-realm.github.io/yuwa-world/ryubou-session/?from=world"},
+           {t:"個別カウンセリング",u:""},{t:"対話セッション",u:""},{t:"少人数の特別体験",u:""}] },
 
   { no:"09", name:"星祭りの広場",   x:50, y:64, open:false,
     lead:"みんなで集う特別な場所。",
@@ -1495,7 +1497,7 @@ document.getElementById("skip").addEventListener("click",e=>{
 <!-- ===== 自動更新の仕組み ===== -->
 <script>
 (function(){
-  var MY_VERSION="2026.11.18.2";
+  var MY_VERSION="2026.11.30.1";
   // version.json を確認して、新しければ自動リロード
   function checkUpdate(){
     fetch('version.json?t='+Date.now(),{cache:'no-store'})

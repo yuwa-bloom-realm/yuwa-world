@@ -18,6 +18,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  /* =========================================================
+     ★ ここだけ書き換えればOK ★
+     UKETSUKE : true  = 受付中（申込フォームを出す）
+                false = お休み中（フォームを隠して「お休み」の案内を出す）
+     PRICE    : "both"     = モニター価格と正式価格を両方のせる
+                "official" = 正式価格だけのせる
+                "hide"     = 料金の欄ごと隠す
+     ========================================================= */
+  const UKETSUKE = false;
+  const PRICE    = "both";
+
+  document.documentElement.classList.add(UKETSUKE ? "is-open" : "is-rest");
+  document.documentElement.classList.add("price-" + PRICE);
+</script>
 <style>
   :root{
     --night1:#0b0f2e; --night2:#1a1446; --night3:#2b1d5c;
@@ -122,6 +137,15 @@
   .msg{margin-top:14px;text-align:center;font-size:.92rem;color:var(--pink);min-height:1.4em}
   .thanks{display:none;text-align:center}
   .thanks .big{font-family:"Shippori Mincho",serif;font-size:1.25rem;color:var(--gold);margin-bottom:10px}
+  /* ---------- 受付スイッチ ---------- */
+  .rest-only{display:none}
+  .is-rest .rest-only{display:block}
+  .is-rest .open-only{display:none!important}
+  .price-official .price .monitor{display:none}
+  .price-hide #price{display:none}
+  .rest-pill{display:inline-block;margin-top:30px;padding:10px 24px;border:1px solid var(--line);border-radius:999px;color:var(--sub);font-size:.9rem}
+  .rest-card{text-align:center}
+  .rest-card .big{font-family:"Shippori Mincho",serif;font-size:1.2rem;color:var(--gold);margin-bottom:12px}
   footer{text-align:center;font-size:.78rem;color:var(--sub);margin-top:60px}
 </style>
 </head>
@@ -145,7 +169,8 @@
     <p class="eyebrow">YUWA ENTERTAINMENT</p>
     <h1>竜紡師ゆわの<br>ヒーリングセッション</h1>
     <p class="lead">気持ちは色になり、<br>物語は癒しになる。</p>
-    <a class="scroll-btn" href="#apply">お申込みはこちら</a>
+    <a class="scroll-btn open-only" href="#apply">お申込みはこちら</a>
+    <p class="rest-pill rest-only">現在は受付をお休みしています</p>
   </div>
 
   <!-- ===== はじめに（FB募集文の正本） ===== -->
@@ -183,7 +208,7 @@
   </section>
 
   <!-- ===== 料金 ===== -->
-  <section>
+  <section id="price">
     <h2>料金</h2>
     <div class="card price">
       <div class="row monitor">
@@ -211,8 +236,17 @@
     </div>
   </section>
 
-  <!-- ===== フォーム ===== -->
-  <section id="apply">
+  <!-- ===== お休み中の案内（UKETSUKE=false のときだけ出る） ===== -->
+  <section class="rest-only">
+    <div class="card rest-card mincho">
+      <p class="big">現在は、受付をお休みしています</p>
+      <p>フィンは今、竜のいる草原で<br>ゆっくり羽を休めています。</p>
+      <p>また扉がひらくときは、<br>この世界でお知らせしますね。</p>
+    </div>
+  </section>
+
+  <!-- ===== フォーム（UKETSUKE=true のときだけ出る） ===== -->
+  <section id="apply" class="open-only">
     <h2>お申込み</h2>
     <div class="card">
       <form id="form" novalidate>
@@ -309,6 +343,7 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     msg.textContent = "";
+    if (!UKETSUKE) return (msg.textContent = "現在は受付をお休みしています");
     const v = (id) => document.getElementById(id).value.trim();
 
     if (!v("name"))  return (msg.textContent = "お名前を入力してください");
