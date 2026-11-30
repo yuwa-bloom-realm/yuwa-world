@@ -18,21 +18,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<script>
-  /* =========================================================
-     ★ ここだけ書き換えればOK ★
-     UKETSUKE : true  = 受付中（申込フォームを出す）
-                false = お休み中（フォームを隠して「お休み」の案内を出す）
-     PRICE    : "both"     = モニター価格と正式価格を両方のせる
-                "official" = 正式価格だけのせる
-                "hide"     = 料金の欄ごと隠す
-     ========================================================= */
-  const UKETSUKE = true;
-  const PRICE    = "both";
-
-  document.documentElement.classList.add(UKETSUKE ? "is-open" : "is-rest");
-  document.documentElement.classList.add("price-" + PRICE);
-</script>
 <style>
   :root{
     --night1:#0b0f2e; --night2:#1a1446; --night3:#2b1d5c;
@@ -41,7 +26,7 @@
     --card:rgba(255,255,255,0.06); --line:rgba(255,255,255,0.14);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;background:#1a1446}
   body{
     font-family:"Zen Maru Gothic",sans-serif;color:var(--text);line-height:1.9;
     background:linear-gradient(180deg,var(--night1) 0%,var(--night2) 45%,var(--night3) 100%);
@@ -137,15 +122,15 @@
   .msg{margin-top:14px;text-align:center;font-size:.92rem;color:var(--pink);min-height:1.4em}
   .thanks{display:none;text-align:center}
   .thanks .big{font-family:"Shippori Mincho",serif;font-size:1.25rem;color:var(--gold);margin-bottom:10px}
-  /* ---------- 受付スイッチ ---------- */
-  .rest-only{display:none}
-  .is-rest .rest-only{display:block}
-  .is-rest .open-only{display:none!important}
-  .price-official .price .monitor{display:none}
-  .price-hide #price{display:none}
-  .rest-pill{display:inline-block;margin-top:30px;padding:10px 24px;border:1px solid var(--line);border-radius:999px;color:var(--sub);font-size:.9rem}
-  .rest-card{text-align:center}
-  .rest-card .big{font-family:"Shippori Mincho",serif;font-size:1.2rem;color:var(--gold);margin-bottom:12px}
+  .sky-keys{list-style:none;margin:14px 0}
+  .sky-keys li{padding:10px 0;border-bottom:1px dashed var(--line)}
+  .sky-keys li:last-child{border-bottom:none}
+  .sky-keys b{color:var(--gold);font-weight:700}
+  .sky-keys span{display:block;font-size:.92rem;color:var(--sub)}
+  .key-line{text-align:center;color:var(--gold);margin-top:14px}
+  .hero-text{font-family:"Shippori Mincho",serif;color:var(--text);margin-top:14px;font-size:.98rem}
+  .closing-words{font-family:"Shippori Mincho",serif;text-align:center;line-height:2.2;margin-top:56px}
+  .closing-words .sign{display:block;color:var(--gold);margin-top:8px}
   footer{text-align:center;font-size:.78rem;color:var(--sub);margin-top:60px}
 </style>
 </head>
@@ -168,18 +153,32 @@
 
     <p class="eyebrow">YUWA ENTERTAINMENT</p>
     <h1>竜紡師ゆわの<br>ヒーリングセッション</h1>
-    <p class="lead">気持ちは色になり、<br>物語は癒しになる。</p>
-    <a class="scroll-btn open-only" href="#apply">お申込みはこちら</a>
-    <p class="rest-pill rest-only">現在は受付をお休みしています</p>
+    <p class="lead">フィンの部屋から、ようこそ。</p>
+    <p class="hero-text">フィンが見せてくれたのは、<br>あなたが生まれた日の空の景色。<br>ここは、その続きを、<br>あなたの言葉と一緒に紡ぐ場所です。</p>
+    <a class="scroll-btn" href="#apply">お申込みはこちら</a>
   </div>
 
-  <!-- ===== はじめに（FB募集文の正本） ===== -->
+  <!-- ===== 星紡術とは ===== -->
   <section>
-    <h2>あなたの空と色から</h2>
+    <h2>星紡術（ほしつむぎじゅつ）とは</h2>
+    <div class="card">
+      <p>星紡術は、生まれた日から3つの景色を読む、竜紡師ゆわの術です。</p>
+      <ul class="sky-keys">
+        <li><b>年 ＝ 空</b><span>あなたの物語の土台の色</span></li>
+        <li><b>月 ＝ 風と星の巡り</b><span>あなたの中を流れていくもの</span></li>
+        <li><b>日 ＝ 星</b><span>あなたの核の光</span></li>
+      </ul>
+      <p>フィンの部屋で見たのは、その景色の入口です。<br>セッションでは、その景色に「今のあなたの気持ちと色」を重ねて、あなただけの物語に紡いでいきます。</p>
+      <p class="key-line mincho">星が決めるのではありません。<br>景色は鍵です。見つけるのは、あなた自身です。</p>
+    </div>
+  </section>
+
+  <!-- ===== こんな気持ちのときに ===== -->
+  <section>
+    <h2>こんな気持ちのときに</h2>
     <div class="card mincho">
       <p>今のあなたの気持ち、色にしたら何色ですか？</p>
       <p>言葉にできない気持ちって、ありませんか。<br>うれしいのか、さみしいのか、自分でもよく分からない。<br>誰かに話したいけど、うまく言える気がしない。<br>そんな気持ちを、そのまま持ってきてください。</p>
-      <p>このセッションでは、竜のフィンと一緒に、あなたの空と色を見つめながら、あなただけの物語を紡ぎます。</p>
     </div>
   </section>
 
@@ -201,18 +200,18 @@
       <ol class="steps">
         <li><b>お話を聞きます</b><span>Zoomで60分。顔出しはしなくても大丈夫です。</span></li>
         <li><b>色と言葉を拾ってお返しします</b><span>あなたの言葉の中にある色や景色を、そっとお返しします。</span></li>
-        <li><b>星空の景色をお渡しします</b><span>生まれた日の空と風と星から出た、あなただけの景色をお渡しします。</span></li>
+        <li><b>星空の景色をお渡しします</b><span>フィンの部屋で見た空の続きを、あなたの言葉と重ねてお渡しします。</span></li>
         <li><b>後日「星空の手紙」をお届けします</b><span>セッションのあと、物語を手紙にしてお送りします。</span></li>
       </ol>
     </div>
   </section>
 
   <!-- ===== 料金 ===== -->
-  <section id="price">
+  <section>
     <h2>料金</h2>
     <div class="card price">
       <div class="row monitor">
-        <span class="badge">初回モニター 3名さま</span>
+        <span class="badge">モニター枠（毎月3名さま）</span>
         <div class="num">¥11,000<small>（税込）</small></div>
         <p class="note">セッション後に感想をお寄せいただける方</p>
       </div>
@@ -236,24 +235,15 @@
     </div>
   </section>
 
-  <!-- ===== お休み中の案内（UKETSUKE=false のときだけ出る） ===== -->
-  <section class="rest-only">
-    <div class="card rest-card mincho">
-      <p class="big">現在は、受付をお休みしています</p>
-      <p>フィンは今、竜のいる草原で<br>ゆっくり羽を休めています。</p>
-      <p>また扉がひらくときは、<br>この世界でお知らせしますね。</p>
-    </div>
-  </section>
-
-  <!-- ===== フォーム（UKETSUKE=true のときだけ出る） ===== -->
-  <section id="apply" class="open-only">
+  <!-- ===== フォーム ===== -->
+  <section id="apply">
     <h2>お申込み</h2>
     <div class="card">
       <form id="form" novalidate>
         <div class="field">
           <label class="t">お申込みの種類<span class="req">必須</span></label>
           <div class="radio">
-            <label><input type="radio" name="plan" value="初回モニター（¥11,000）" checked><span>初回モニター ¥11,000（税込）<br><small class="note">感想のご協力つき・3名さま</small></span></label>
+            <label><input type="radio" name="plan" value="モニター（毎月3名さま・¥11,000）" checked><span>モニター（毎月3名さま） ¥11,000（税込）<br><small class="note">セッション後に感想をお寄せいただける方</small></span></label>
             <label><input type="radio" name="plan" value="通常（¥33,000）"><span>通常 ¥33,000（税込）</span></label>
           </div>
         </div>
@@ -303,6 +293,8 @@
     </div>
   </section>
 
+  <p class="closing-words">フィンは、草原で待っています。<br>あなたの空の続きを、一緒に紡ぎましょう。<span class="sign">――竜紡師ゆわ</span></p>
+
   <footer>© Yuwa Entertainment ／ 竜紡師ゆわ</footer>
 </main>
 
@@ -343,7 +335,6 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     msg.textContent = "";
-    if (!UKETSUKE) return (msg.textContent = "現在は受付をお休みしています");
     const v = (id) => document.getElementById(id).value.trim();
 
     if (!v("name"))  return (msg.textContent = "お名前を入力してください");
