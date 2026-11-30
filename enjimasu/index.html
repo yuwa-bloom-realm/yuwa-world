@@ -709,6 +709,7 @@ function render(){
   pageCount.textContent = (idx+1) + " / " + CURRENT_PAGES.length;
 
   textBody.innerHTML = "";
+  $("textWrap").scrollTop = 0;   // ページをめくったら、文章はいつも上から
 
   if(p.type === "choice"){
     if(p.lead){
