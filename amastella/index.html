@@ -95,7 +95,27 @@ ul.dots li:before{content:"✦";position:absolute;left:14px;top:12px;color:var(-
 <h2><span class="star">✦</span>次のステップ</h2>
 <p>ここまで読んで「もっと詳しく聞きたい」と思った方へ。<br>個別相談で、あなたの今の状況を聞きながら、アマステラが合うかどうかを一緒にお話しします。<br>料金も含めて、詳しいことは、その場でお伝えします。<br>一度に伴走できるのは、2名までです。<br>無理におすすめすることはありません。<br>合わないと思ったら、合わないと正直にお伝えします。</p>
 <p>気になることがあれば、メッセージで聞いてください。</p>
-<!-- ▼お手紙フォーム（GAS_URL を入れると表示） -->
+<section class="letter" id="letter">
+<p class="lt">✦ ゆわへのお手紙 ✦</p>
+<form id="f" autocomplete="on">
+<label>お名前（ニックネームでも大丈夫です）<input name="name" required maxlength="60"></label>
+<label>お返事先のメールアドレス<input name="email" type="email" required maxlength="120" inputmode="email"></label>
+<label>聞いてみたいこと・今の気持ち<textarea name="message" required rows="6" maxlength="3000"></textarea></label>
+<label class="ck"><input type="checkbox" name="soudan" value="希望する"> 個別相談の日程も相談したい</label>
+<input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit" id="sb">お手紙を送る</button>
+<p class="msg" id="msg"></p>
+</form>
+<div class="thanks" id="thanks">お手紙、受け取りました。<br>ゆわから、お返事しますね。</div>
+</section>
+<script>
+(function(){var f=document.getElementById('f'),b=document.getElementById('sb'),m=document.getElementById('msg');
+f.addEventListener('submit',function(e){e.preventDefault();if(f.website.value)return;
+b.disabled=true;b.textContent='送っています…';m.textContent='';
+var d=new URLSearchParams(new FormData(f));d.delete('website');d.append('page','AMASTELLA');
+fetch('https://script.google.com/macros/s/AKfycbwNEAcFgN6OmwWKy4Xlrx8Zu2qKQ2IXFu1XPCVLe-fpgjbJ7fVxupwSU-I4QPVUAvHY1A/exec',{method:'POST',mode:'no-cors',body:d}).then(function(){f.style.display='none';document.getElementById('thanks').style.display='block';})
+.catch(function(){m.textContent='送れませんでした。電波のよい所で、もう一度お試しください。';b.disabled=false;b.textContent='お手紙を送る';});});})();
+</script>
 <p class="quote big">「あー、生きるって楽しいね！」</p><p class="center">そう笑える未来を、一緒に迎えたい。</p>
 <p class="sign">桜庭ゆわ</p>
 <p class="note">※アマステラは医療の代わりではありません。治療中の方は、主治医の了解を優先してください。</p>
