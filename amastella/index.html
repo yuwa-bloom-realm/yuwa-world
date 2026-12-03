@@ -62,6 +62,8 @@ ul.dots li:before{content:"✦";position:absolute;left:14px;top:12px;color:var(-
 .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important}
 .msg{color:#f3a9a9;font-size:14px;margin:10px 0 0}
 .thanks{display:none;text-align:center;color:var(--gold2);padding:20px 0;line-height:2}
+.float{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,120px);padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,#e8c97e,#b98d3c);color:#0b1030;text-decoration:none;font-weight:bold;letter-spacing:.08em;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.45),0 0 18px rgba(217,181,106,.4);transition:transform .35s;white-space:nowrap;z-index:10}
+.float.on{transform:translate(-50%,0)}
 .note{font-size:13px;color:var(--sub);line-height:1.8;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
 </style></head>
 <body><div class="sky"></div><main class="wrap">
@@ -119,4 +121,10 @@ fetch('https://script.google.com/macros/s/AKfycbwNEAcFgN6OmwWKy4Xlrx8Zu2qKQ2IXFu
 <p class="quote big">「あー、生きるって楽しいね！」</p><p class="center">そう笑える未来を、一緒に迎えたい。</p>
 <p class="sign">桜庭ゆわ</p>
 <p class="note">※アマステラは医療の代わりではありません。治療中の方は、主治医の了解を優先してください。</p>
-</main></body></html>
+</main>
+<a class="float" id="fl" href="#letter">✉ ゆわにお手紙を書く</a>
+<script>(function(){var fl=document.getElementById('fl'),lt=document.getElementById('letter');
+function u(){var r=lt.getBoundingClientRect();var show=window.scrollY>500&&!(r.top<window.innerHeight&&r.bottom>0);fl.classList.toggle('on',show)}
+window.addEventListener('scroll',u,{passive:true});u();
+fl.addEventListener('click',function(e){e.preventDefault();lt.scrollIntoView({behavior:'smooth',block:'start'})});})();</script>
+</body></html>
