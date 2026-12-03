@@ -64,6 +64,7 @@ ul.dots li:before{content:"✦";position:absolute;left:14px;top:12px;color:var(-
 .thanks{display:none;text-align:center;color:var(--gold2);padding:20px 0;line-height:2}
 .float{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,120px);padding:13px 24px;border-radius:999px;background:linear-gradient(135deg,#e8c97e,#b98d3c);color:#0b1030;text-decoration:none;font-weight:bold;letter-spacing:.08em;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.45),0 0 18px rgba(217,181,106,.4);transition:transform .35s;white-space:nowrap;z-index:10}
 .float.on{transform:translate(-50%,0)}
+.thanks .small{font-size:13px;color:var(--sub);margin:14px 0 0;line-height:1.9}
 .note{font-size:13px;color:var(--sub);line-height:1.8;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
 </style></head>
 <body><div class="sky"></div><main class="wrap">
@@ -108,7 +109,7 @@ ul.dots li:before{content:"✦";position:absolute;left:14px;top:12px;color:var(-
 <button type="submit" id="sb">お手紙を送る</button>
 <p class="msg" id="msg"></p>
 </form>
-<div class="thanks" id="thanks">お手紙、受け取りました。<br>ゆわから、お返事しますね。</div>
+<div class="thanks" id="thanks">お手紙、受け取りました。<br>ゆわから、お返事しますね。<p class="small">受け取りのメールをお送りしました。<br>お返事は yuwa.sakuraba@gmail.com から届きます。<br>見当たらないときは、迷惑メールのフォルダものぞいてみてください。</p></div>
 </section>
 <script>
 (function(){var f=document.getElementById('f'),b=document.getElementById('sb'),m=document.getElementById('msg');
