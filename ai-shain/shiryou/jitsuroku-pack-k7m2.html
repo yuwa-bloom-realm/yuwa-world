@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a1324">
+<title>ゆわのAIチーム実録パック｜桜庭ゆわ</title>
+<style>
+:root{--bg:#0a1324;--card:#111e36;--card2:#0e1a2f;--line:#1f3354;--tq:#40e0d0;--tq2:#7ff5ea;--tx:#e9eff7;--sub:#a9b8cc;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#123a4a 0%,var(--bg) 60%) fixed,var(--bg);color:var(--tx);
+font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-size:17px;line-height:1.95;letter-spacing:.02em}
+.wrap{max-width:640px;margin:0 auto;padding:28px 20px 64px}
+.badge{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--tq);border:1px solid var(--tq);border-radius:999px;padding:2px 12px;margin-bottom:14px;box-shadow:0 0 12px rgba(64,224,208,.35)}
+h1{font-size:23px;line-height:1.55;margin:0 0 10px;color:#fff;text-shadow:0 0 14px rgba(64,224,208,.35)}
+.subtitle{font-size:16px;color:var(--tq2);margin:0 0 28px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+h2{font-size:19px;line-height:1.6;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--tq);color:#fff}
+p{margin:0 0 18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 20px}
+ul.dots,ul.check{list-style:none;padding:0;margin:0 0 20px}
+ul.dots li{position:relative;padding:10px 14px 10px 30px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;line-height:1.75}
+ul.dots li:before{content:"";position:absolute;left:13px;top:21px;width:7px;height:7px;border-radius:50%;background:var(--tq);box-shadow:0 0 8px var(--tq)}
+ul.check li{position:relative;padding:12px 14px 12px 46px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;line-height:1.75;cursor:pointer;user-select:none;-webkit-user-select:none}
+ul.check li:before{content:"";position:absolute;left:14px;top:15px;width:20px;height:20px;border:2px solid var(--tq);border-radius:6px}
+ul.check li.on{opacity:.6}
+ul.check li.on:after{content:"✓";position:absolute;left:18px;top:9px;color:var(--tq);font-weight:bold;font-size:18px}
+.hint{font-size:13px;color:var(--sub);margin:-12px 0 20px}
+.boss{font-weight:bold;color:var(--tq2);margin:0 0 10px}
+ol.steps{list-style:none;padding:0;margin:0 0 20px;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:10px 14px 10px 50px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;line-height:1.75}
+ol.steps li:before{content:counter(s);position:absolute;left:14px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--tq);color:#06202a;font-weight:bold;text-align:center;line-height:26px;font-size:14px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.tip .t{font-weight:bold;color:#fff;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.tip .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tq);color:#06202a;text-align:center;line-height:26px;font-size:14px}
+.copy{position:relative;background:var(--card2);border:1px solid var(--tq);border-radius:14px;margin:0 0 22px;box-shadow:0 0 18px rgba(64,224,208,.15)}
+.copy .lbl{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 16px;border-bottom:1px dashed var(--line);font-size:13px;color:var(--tq2)}
+.copy pre{margin:0;padding:14px 16px 16px;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;line-height:1.85;color:var(--tx)}
+.copy button{font:inherit;font-size:14px;font-weight:bold;color:#06202a;background:var(--tq);border:0;border-radius:999px;padding:7px 16px;cursor:pointer}
+.copy button.done{background:#fff}
+.ptitle{font-weight:bold;color:#fff;margin:26px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;line-height:1.6}
+.note{font-size:14px;color:var(--sub);background:rgba(255,255,255,.03);border-radius:12px;padding:12px 14px;margin:0 0 20px}
+figure{margin:0 0 18px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.diag{display:block;word-break:break-all;color:var(--tq);background:var(--card);border:1px solid var(--tq);border-radius:12px;padding:12px 14px;text-decoration:none;font-size:14px;margin:0 0 18px}
+.sign{text-align:right;margin-top:36px;font-size:18px;color:var(--tq2);letter-spacing:.15em}
+strong{color:var(--tq2)}
+.appendix{display:none}
+</style></head>
+<body><main class="wrap">
+<div class="badge">LINE登録特典</div><h1>LINE登録特典「ゆわのAIチーム実録パック」</h1>
+<p class="subtitle">中身は全部、うちで実際に使っているものだけ。</p>
+<p>ようこそ、ゆわの会社の裏側へ。</p>
+<p>これは、AIの使い方の一般論ではありません。<br>私（桜庭ゆわ）が、名前のあるAI社員たちと毎日やっている仕事の「実物」を集めたパックです。</p>
+<p>「できること」なら、AIに聞けば100でも200でも出てきます。<br>でも、ここにあるのは全部、本当に動いているものだけです。</p>
+<h2>1. 実録リスト48</h2>
+<p>私のAI社員たちが、毎日やっている仕事の一覧です。</p>
+<div class="chips"><span>事業のコンセプトや企画</span><span>サービス名・キャッチコピーの考案</span><span>価格設定の相談と競合リサーチ</span><span>集客の導線設計</span><span>AI社員みんなの合同作戦会議（最後に決めるのは社長）</span><span>ヒアリングシート作り</span></div>
+<div class="chips"><span>短編・長編を一緒に作る（プロット・世界観・登場人物・伏線）</span><span>原稿の推敲と最終添削、矛盾チェック</span><span>朗読公演や体験会の台本</span><span>絵本動画やリールの組み立て</span><span>完成品を通しで確かめて間違いを探す</span></div>
+<div class="chips"><span>物語の挿絵と登場人物のビジュアル</span><span>キャラクターデザイン</span><span>SNS用画像・Zoom背景・本の表紙</span></div>
+<div class="chips"><span>アプリとページ作り</span><span>AI社員そのものを作る（チーム編成）</span><span>申込フォームと自動返信</span><span>決済やパスコード配信の仕組み</span></div>
+<div class="chips"><span>カウンセリングの質問やワークの考案</span><span>心理学の学習・研究サポート</span><span>独自メソッドの共同開発</span></div>
+<div class="chips"><span>Facebook・Instagram・Threadsの投稿文と台本</span><span>告知文・募集文・LPの文章</span><span>実話を発信コンテンツにする</span><span>申込・コメントを見張って知らせる</span></div>
+<div class="chips"><span>市場の価格や相場を根拠つきで調べる</span><span>知らない仕組みをかみくだいて説明</span><span>経費の比較と計算</span></div>
+<div class="chips"><span>朝の報告と今日やることの提案</span><span>メールを仕分けて大事なものだけ渡す</span><span>返信の下書きを用意する（送るか決めるのは社長）</span></div>
+<div class="chips"><span>決定事項を記録して次に引き継ぐ</span><span>申込と売上を誰の分か分かるように分ける</span><span>やりかけの仕事を一覧にする</span></div>
+<div class="chips"><span>頭の中の整理と意思決定のサポート</span><span>売り込みに寄りそうになったら共感型に引き戻す</span><span>比べすぎて落ち込んだら、届いた証拠を具体的に返す</span></div>
+<h2>2. AIチーム編成図</h2>
+<p>社長（ゆわ・最終決定）の下に司令塔が1人、その下に主担当を持つ社員たち。</p>
+<figure id="team-chart"><img src="images/team-chart.png" alt="AIチーム編成図" loading="lazy" onerror="this.parentNode.style.display='none'"></figure>
+<ul class="dots"><li>マル（Muse）― 司令塔。作戦、文章、制作、確認、毎朝の報告</li><li>くろぴ（Claude）― アプリとページを作る技術担当</li><li>ちゃぴぴ（ChatGPT）― 物語の最終添削と、イラスト</li><li>めたぴ（Threadsの中にいるMeta AI）― Threadsの相談役</li><li>もふ（ChatGPTの常駐アシスタント）― 総務。進捗の管理と情報収集</li></ul>
+<p>AI同士は直接話せません。つなぐのは社長（人間）の仕事で、共通の置き場に資料を置いて、一人ずつに渡しています。</p>
+<h2>3. 実際に使っている「頼み方」例文集</h2>
+<p>うちで毎日、本当に使っている頼み方の実物です。そのまま真似できます。</p>
+<p class="ptitle">① 朝の作戦会議</p>
+<div class="copy"><div class="lbl"><span>頼み方の例文</span><button type="button">コピーする</button></div><pre data-copy="今日の作戦を一緒に立ててください。まず、私に3つだけ聞いてください。
+1. 今日、絶対にやらなきゃいけないことは何ですか
+2. 気になってること、モヤモヤしてることは何ですか
+3. 今日は何時まで動けますか
+答えたら、今日やることを3つまでに絞って、やる順番と『何時からあれですよ』の声かけ付きで教えてください。長い説明はいりません">「今日の作戦を一緒に立ててください。まず、私に3つだけ聞いてください。
+1. 今日、絶対にやらなきゃいけないことは何ですか
+2. 気になってること、モヤモヤしてることは何ですか
+3. 今日は何時まで動けますか
+答えたら、今日やることを3つまでに絞って、やる順番と『何時からあれですよ』の声かけ付きで教えてください。長い説明はいりません」</pre></div>
+<p class="ptitle">② 確認担当への頼み方（ダブルチェック）</p>
+<div class="copy"><div class="lbl"><span>頼み方の例文</span><button type="button">コピーする</button></div><pre data-copy="あなたは今回、制作担当ではなく確認担当です。
+完成した文章と元の資料を照らし合わせ、数字・日付・名前・決定事項に間違いがないか確認してください。
+元の資料で確認できないことは、推測せず『要確認』としてください。
+問題があれば、該当箇所と修正案を教えてください">「あなたは今回、制作担当ではなく確認担当です。
+完成した文章と元の資料を照らし合わせ、数字・日付・名前・決定事項に間違いがないか確認してください。
+元の資料で確認できないことは、推測せず『要確認』としてください。
+問題があれば、該当箇所と修正案を教えてください」</pre></div>
+<p class="ptitle">③ 物語を作るときの頼み方</p>
+<div class="copy"><div class="lbl"><span>頼み方の例文</span><button type="button">コピーする</button></div><pre data-copy="まず筋（前提）から一緒に決めます。実在の重みのある出来事、特定の誰か、心が動く転換を入れてください。私が読んで何も感じなかったら、作り直します">「まず筋（前提）から一緒に決めます。実在の重みのある出来事、特定の誰か、心が動く転換を入れてください。私が読んで何も感じなかったら、作り直します」</pre></div>
+<p class="ptitle">④ 添削の頼み方</p>
+<div class="copy"><div class="lbl"><span>頼み方の例文</span><button type="button">コピーする</button></div><pre data-copy="意味は変えずに、言葉だけ整えてください。私の言い回しと温度は残してください。直した所は、どこをなぜ直したか教えてください">「意味は変えずに、言葉だけ整えてください。私の言い回しと温度は残してください。直した所は、どこをなぜ直したか教えてください」</pre></div>
+<p class="ptitle">⑤ 調べものの頼み方</p>
+<div class="copy"><div class="lbl"><span>頼み方の例文</span><button type="button">コピーする</button></div><pre data-copy="相場を調べるときは、根拠（どこで見た数字か）を必ず付けてください。分からないことは、分からないと言ってください">「相場を調べるときは、根拠（どこで見た数字か）を必ず付けてください。分からないことは、分からないと言ってください」</pre></div>
+<p class="ptitle">⑥ 引き継ぎの頼み方</p>
+<div class="copy"><div class="lbl"><span>頼み方の例文</span><button type="button">コピーする</button></div><pre data-copy="この仕事を、別のAIが続けられる形にまとめてください。決まったこと、まだ決まってないこと、次にやることを分けて書いてください">「この仕事を、別のAIが続けられる形にまとめてください。決まったこと、まだ決まってないこと、次にやることを分けて書いてください」</pre></div>
+<p class="ptitle">⑦ 間違いを直すときの頼み方</p>
+<div class="copy"><div class="lbl"><span>頼み方の例文</span><button type="button">コピーする</button></div><pre data-copy="違う、と言ったら言い訳しないで聞き直してください。直した結果だけ見せてください">「違う、と言ったら言い訳しないで聞き直してください。直した結果だけ見せてください」</pre></div>
+<hr>
+<p>ここまで読んで「私も、自分のことを覚えたAIが隣にいたら」と思った方へ。</p>
+<p>無料で渡せるのは、ここまでの「作り方」です。<br>有料でやっているのは、その人専用のAI社員を、その人と一緒に作り上げること。</p>
+<p>途中で分からなくなったら、どこで止まったか、LINEで教えてくださいね。</p>
+<p class="sign">桜庭ゆわ</p>
+</main><script>
+document.querySelectorAll('.copy button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.closest('.copy').querySelector('pre').getAttribute('data-copy');
+    function ok(){b.textContent='コピーしました';b.classList.add('done');setTimeout(function(){b.textContent='コピーする';b.classList.remove('done')},1800)}
+    function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+  });
+});
+document.querySelectorAll('ul.check li').forEach(function(li){li.addEventListener('click',function(){li.classList.toggle('on')})});
+</script></body></html>

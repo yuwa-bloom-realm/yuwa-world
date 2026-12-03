@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a1324">
+<title>AI社員の資料① ダブルチェック｜桜庭ゆわ</title>
+<style>
+:root{--bg:#0a1324;--card:#111e36;--card2:#0e1a2f;--line:#1f3354;--tq:#40e0d0;--tq2:#7ff5ea;--tx:#e9eff7;--sub:#a9b8cc;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#123a4a 0%,var(--bg) 60%) fixed,var(--bg);color:var(--tx);
+font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-size:17px;line-height:1.95;letter-spacing:.02em}
+.wrap{max-width:640px;margin:0 auto;padding:28px 20px 64px}
+.badge{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--tq);border:1px solid var(--tq);border-radius:999px;padding:2px 12px;margin-bottom:14px;box-shadow:0 0 12px rgba(64,224,208,.35)}
+h1{font-size:23px;line-height:1.55;margin:0 0 10px;color:#fff;text-shadow:0 0 14px rgba(64,224,208,.35)}
+.subtitle{font-size:16px;color:var(--tq2);margin:0 0 28px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+h2{font-size:19px;line-height:1.6;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--tq);color:#fff}
+p{margin:0 0 18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 20px}
+ul.dots,ul.check{list-style:none;padding:0;margin:0 0 20px}
+ul.dots li{position:relative;padding:10px 14px 10px 30px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;line-height:1.75}
+ul.dots li:before{content:"";position:absolute;left:13px;top:21px;width:7px;height:7px;border-radius:50%;background:var(--tq);box-shadow:0 0 8px var(--tq)}
+ul.check li{position:relative;padding:12px 14px 12px 46px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;line-height:1.75;cursor:pointer;user-select:none;-webkit-user-select:none}
+ul.check li:before{content:"";position:absolute;left:14px;top:15px;width:20px;height:20px;border:2px solid var(--tq);border-radius:6px}
+ul.check li.on{opacity:.6}
+ul.check li.on:after{content:"✓";position:absolute;left:18px;top:9px;color:var(--tq);font-weight:bold;font-size:18px}
+.hint{font-size:13px;color:var(--sub);margin:-12px 0 20px}
+.boss{font-weight:bold;color:var(--tq2);margin:0 0 10px}
+ol.steps{list-style:none;padding:0;margin:0 0 20px;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:10px 14px 10px 50px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;line-height:1.75}
+ol.steps li:before{content:counter(s);position:absolute;left:14px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--tq);color:#06202a;font-weight:bold;text-align:center;line-height:26px;font-size:14px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.tip .t{font-weight:bold;color:#fff;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.tip .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tq);color:#06202a;text-align:center;line-height:26px;font-size:14px}
+.copy{position:relative;background:var(--card2);border:1px solid var(--tq);border-radius:14px;margin:0 0 22px;box-shadow:0 0 18px rgba(64,224,208,.15)}
+.copy .lbl{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 16px;border-bottom:1px dashed var(--line);font-size:13px;color:var(--tq2)}
+.copy pre{margin:0;padding:14px 16px 16px;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;line-height:1.85;color:var(--tx)}
+.copy button{font:inherit;font-size:14px;font-weight:bold;color:#06202a;background:var(--tq);border:0;border-radius:999px;padding:7px 16px;cursor:pointer}
+.copy button.done{background:#fff}
+.ptitle{font-weight:bold;color:#fff;margin:26px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;line-height:1.6}
+.note{font-size:14px;color:var(--sub);background:rgba(255,255,255,.03);border-radius:12px;padding:12px 14px;margin:0 0 20px}
+figure{margin:0 0 18px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.diag{display:block;word-break:break-all;color:var(--tq);background:var(--card);border:1px solid var(--tq);border-radius:12px;padding:12px 14px;text-decoration:none;font-size:14px;margin:0 0 18px}
+.sign{text-align:right;margin-top:36px;font-size:18px;color:var(--tq2);letter-spacing:.15em}
+strong{color:var(--tq2)}
+.appendix{display:none}
+</style></head>
+<body><main class="wrap">
+<div class="badge">AI社員の資料 ①</div><h1>AI社員の資料① AIが忘れる・間違える、で困っている人へ</h1>
+<p class="subtitle">「ダブルチェック」という直し方 ― ゆわのチームの実録</p>
+<p>AIに大事なことを任せていたら、ある日、平気で間違えられた。<br>前に決めたはずの数字が違う。言ってないことが、さも決まったことのように出てくる。</p>
+<p>それ、あなたの使い方が悪いんじゃありません。<br>AIは、以前の会話や決定事項を、いつでも正確に覚えているわけではありません。<br>覚えている範囲にも限りがあるし、間違うときは、自信満々な顔で間違えます。</p>
+<p>うちでも、実際にありました。<br>私の司令塔のAIが、事業の大事な数字を、決まっていた内容と違う形で自信を持って伝えてきたんです。<br>気づいたのは、私（人間）のほうでした。</p>
+<p>そこから決めたのが、この仕組みです。</p>
+<h2>ダブルチェック：作る役と、確かめる役を分ける</h2>
+<p>一人（1台）で全部やると、間違いに気づく人がいません。<br>会社と同じで、役割を分けます。</p>
+<ul class="dots"><li>作る役 ― 文章・企画・制作をする</li><li>確かめる役 ― 別のAI（または人間）が、元の資料と突き合わせて間違いを探す</li><li>決める役 ― 最後に決めるのは、人間（あなた）</li></ul>
+<p>うちのチームでは、こんなふうに回っています。<br>物語は、1人が下書き、別のAIが最終添削、司令塔が完成品を通しで確認。<br>数字や日程は、必ず元の記録と照合してから表に出す。</p>
+<p>「AIが間違える」こと自体は、なくなりません。<br>でも「間違いが、そのまま外に出る」ことは、減らすことができます。</p>
+<h2>そのまま使える、確認チェック表</h2>
+<p>大事なものを外に出す前に、この5つだけ確かめてください。</p>
+<ul class="check"><li>数字（金額・人数・回数）は、元の記録と合っているか</li><li>日付と曜日は、合っているか</li><li>名前（人名・商品名）は、決めた表記の通りか</li><li>「決まったこと」として書いてある内容は、本当に決まったことか（案の段階のものを、確定のように書いていないか）</li><li>完成品そのものを見たか（部品や下書きだけ見て「できた」と言っていないか）</li></ul>
+<p class="hint">タップすると、チェックを入れられます</p>
+<p>うちでは、このチェックを「作った本人以外」がやるのがルールです。</p>
+<h2>確かめ役への、頼み方</h2>
+<p>「確かめて」と言うだけでは、AIは甘く見ます。具体的に頼むのがコツです。<br>確認役のAIに渡す指示文を、そのまま使える形で置きます。</p>
+<div class="copy"><div class="lbl"><span>そのまま使える指示文</span><button type="button">コピーする</button></div><pre data-copy="あなたは今回、制作担当ではなく確認担当です。
+完成した文章と元の資料を照らし合わせ、数字・日付・名前・決定事項に間違いがないか確認してください。
+元の資料で確認できないことは、推測せず「要確認」としてください。
+問題があれば、該当箇所と修正案を教えてください。">あなたは今回、制作担当ではなく確認担当です。
+完成した文章と元の資料を照らし合わせ、数字・日付・名前・決定事項に間違いがないか確認してください。
+元の資料で確認できないことは、推測せず「要確認」としてください。
+問題があれば、該当箇所と修正案を教えてください。</pre></div>
+<p>AIを1つしか使っていない人は、「新しい会話」で確かめさせるのがおすすめです。<br>作った会話の流れを引きずらないので、お金をかけずにできるダブルチェックになります。</p>
+<h2>ここまで読んで</h2>
+<p>この仕組みは、今日から一人でも始められます。<br>まず、AIに「作らせる」ときと「確かめさせる」ときで、役割を分けて頼んでみてください。</p>
+<p>やってみて「役割の分け方が分からない」「チェックする側のAIを、どう育てればいいか分からない」という所で止まったら、そこは私の仕事です。<br>あなたの専用AI社員を一緒に作る中で、ダブルチェックの仕組みごと組み込みます。</p>
+<p>まずは、今日できるところから試してみてくださいね。<br>途中で分からなくなったら、どこで止まったか、このメッセージに返信して教えてください。<br>一人では難しいな、一緒に作ってほしいなと思った方には、AI社員づくりの個別サポートもしています。</p>
+<p>自分の状態を整理したい人は、無料の診断（12項目）もあります。</p>
+<a class="diag" href="https://yuwa-bloom-realm.github.io/yuwa-world/ai-shain/">https://yuwa-bloom-realm.github.io/yuwa-world/ai-shain/</a>
+<p class="sign">桜庭ゆわ</p>
+</main><script>
+document.querySelectorAll('.copy button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.closest('.copy').querySelector('pre').getAttribute('data-copy');
+    function ok(){b.textContent='コピーしました';b.classList.add('done');setTimeout(function(){b.textContent='コピーする';b.classList.remove('done')},1800)}
+    function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+  });
+});
+document.querySelectorAll('ul.check li').forEach(function(li){li.addEventListener('click',function(){li.classList.toggle('on')})});
+</script></body></html>

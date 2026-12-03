@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a1324">
+<title>AI社員の資料② 取扱説明書の作り方｜桜庭ゆわ</title>
+<style>
+:root{--bg:#0a1324;--card:#111e36;--card2:#0e1a2f;--line:#1f3354;--tq:#40e0d0;--tq2:#7ff5ea;--tx:#e9eff7;--sub:#a9b8cc;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#123a4a 0%,var(--bg) 60%) fixed,var(--bg);color:var(--tx);
+font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-size:17px;line-height:1.95;letter-spacing:.02em}
+.wrap{max-width:640px;margin:0 auto;padding:28px 20px 64px}
+.badge{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--tq);border:1px solid var(--tq);border-radius:999px;padding:2px 12px;margin-bottom:14px;box-shadow:0 0 12px rgba(64,224,208,.35)}
+h1{font-size:23px;line-height:1.55;margin:0 0 10px;color:#fff;text-shadow:0 0 14px rgba(64,224,208,.35)}
+.subtitle{font-size:16px;color:var(--tq2);margin:0 0 28px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+h2{font-size:19px;line-height:1.6;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--tq);color:#fff}
+p{margin:0 0 18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 20px}
+ul.dots,ul.check{list-style:none;padding:0;margin:0 0 20px}
+ul.dots li{position:relative;padding:10px 14px 10px 30px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;line-height:1.75}
+ul.dots li:before{content:"";position:absolute;left:13px;top:21px;width:7px;height:7px;border-radius:50%;background:var(--tq);box-shadow:0 0 8px var(--tq)}
+ul.check li{position:relative;padding:12px 14px 12px 46px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;line-height:1.75;cursor:pointer;user-select:none;-webkit-user-select:none}
+ul.check li:before{content:"";position:absolute;left:14px;top:15px;width:20px;height:20px;border:2px solid var(--tq);border-radius:6px}
+ul.check li.on{opacity:.6}
+ul.check li.on:after{content:"✓";position:absolute;left:18px;top:9px;color:var(--tq);font-weight:bold;font-size:18px}
+.hint{font-size:13px;color:var(--sub);margin:-12px 0 20px}
+.boss{font-weight:bold;color:var(--tq2);margin:0 0 10px}
+ol.steps{list-style:none;padding:0;margin:0 0 20px;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:10px 14px 10px 50px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;line-height:1.75}
+ol.steps li:before{content:counter(s);position:absolute;left:14px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--tq);color:#06202a;font-weight:bold;text-align:center;line-height:26px;font-size:14px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.tip .t{font-weight:bold;color:#fff;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.tip .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tq);color:#06202a;text-align:center;line-height:26px;font-size:14px}
+.copy{position:relative;background:var(--card2);border:1px solid var(--tq);border-radius:14px;margin:0 0 22px;box-shadow:0 0 18px rgba(64,224,208,.15)}
+.copy .lbl{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 16px;border-bottom:1px dashed var(--line);font-size:13px;color:var(--tq2)}
+.copy pre{margin:0;padding:14px 16px 16px;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;line-height:1.85;color:var(--tx)}
+.copy button{font:inherit;font-size:14px;font-weight:bold;color:#06202a;background:var(--tq);border:0;border-radius:999px;padding:7px 16px;cursor:pointer}
+.copy button.done{background:#fff}
+.ptitle{font-weight:bold;color:#fff;margin:26px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;line-height:1.6}
+.note{font-size:14px;color:var(--sub);background:rgba(255,255,255,.03);border-radius:12px;padding:12px 14px;margin:0 0 20px}
+figure{margin:0 0 18px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.diag{display:block;word-break:break-all;color:var(--tq);background:var(--card);border:1px solid var(--tq);border-radius:12px;padding:12px 14px;text-decoration:none;font-size:14px;margin:0 0 18px}
+.sign{text-align:right;margin-top:36px;font-size:18px;color:var(--tq2);letter-spacing:.15em}
+strong{color:var(--tq2)}
+.appendix{display:none}
+</style></head>
+<body><main class="wrap">
+<div class="badge">AI社員の資料 ②</div><h1>AI社員の資料② プロンプトをもらっても「私専用」にならない人へ</h1>
+<p class="subtitle">取扱説明書の作り方 ― ひな形つき</p>
+<p>いいプロンプトをもらったのに、使ってみたら「なんか私っぽくない」。<br>AIに毎回、同じ説明をしている。<br>便利なはずなのに、相棒という感じがしない。</p>
+<p>その理由は、シンプルです。<br>プロンプトは「仕事の頼み方」であって、「あなたのこと」ではないからです。</p>
+<p>必要なのは、プロンプトではありません。<br>あなたのことを書いた「取扱説明書」のほうです。</p>
+<h2>取扱説明書って、何を書くの？</h2>
+<p>うちで実際に使っている形を、そのまま置きます。<br>「＿＿」を自分の内容に変えて、使っているAIの「指示」欄（カスタムGPTやプロジェクトの指示）に貼るだけで、土台ができます。</p>
+<div class="copy"><div class="lbl"><span>そのまま使える指示文</span><button type="button">コピーする</button></div><pre data-copy="# あなたについて
+あなたは、＿＿（あなたの名前）さん専用のAI社員「＿＿（社員の名前）」です。
+仕事は、＿＿（例：インスタの投稿文を書くこと）です。
+
+# ＿＿さんについて
+- 仕事：＿＿
+- お客さん：＿＿（どんな人で、どんな悩みを持っているか）
+- 大事にしていること：＿＿
+- メニューと料金：＿＿
+
+# あなたの仕事
+- やること：＿＿
+- やらないこと：＿＿（例：勝手な値段の提案、医療や法律の判断）
+
+# 書き方（口調）
+- ＿＿さんの言葉で書く
+- 丁寧さ：＿＿
+- 絵文字：＿＿（使う／使わない、どのくらい）
+- よく使う言い回し：＿＿
+
+# 使わない言葉・しないこと
+- ＿＿
+- ＿＿
+
+# 出し方
+- 長さ：＿＿
+- 形：＿＿（例：案を2つ出す、最後にハッシュタグをつける）
+
+# 大事なルール
+- わからないことや情報が足りないときは、決めつけずに先に質問する
+- 数字や事実は作らない。確認が必要なところは「要確認」と書く
+- お客さんの個人情報（名前・相談内容）は入れない"># あなたについて
+あなたは、＿＿（あなたの名前）さん専用のAI社員「＿＿（社員の名前）」です。
+仕事は、＿＿（例：インスタの投稿文を書くこと）です。
+
+# ＿＿さんについて
+- 仕事：＿＿
+- お客さん：＿＿（どんな人で、どんな悩みを持っているか）
+- 大事にしていること：＿＿
+- メニューと料金：＿＿
+
+# あなたの仕事
+- やること：＿＿
+- やらないこと：＿＿（例：勝手な値段の提案、医療や法律の判断）
+
+# 書き方（口調）
+- ＿＿さんの言葉で書く
+- 丁寧さ：＿＿
+- 絵文字：＿＿（使う／使わない、どのくらい）
+- よく使う言い回し：＿＿
+
+# 使わない言葉・しないこと
+- ＿＿
+- ＿＿
+
+# 出し方
+- 長さ：＿＿
+- 形：＿＿（例：案を2つ出す、最後にハッシュタグをつける）
+
+# 大事なルール
+- わからないことや情報が足りないときは、決めつけずに先に質問する
+- 数字や事実は作らない。確認が必要なところは「要確認」と書く
+- お客さんの個人情報（名前・相談内容）は入れない</pre></div>
+<div class="note">※「指示」欄が使えないプランの場合は、会話の最初にこの説明書をそのまま貼ればOKです。指示欄がどこか分からない場合は、まず普段使っているチャットに貼り付けて試してみてください。<br>※説明書を直したら、最新版を保存して、次からはそれを使ってください。個人情報やお客様の秘密は、むやみに入れないでください。</div>
+<h2>コツは、3つだけ</h2>
+<div class="tip"><div class="t"><span class="n">1</span>お手本の文章を添える</div>「私らしい文章」を3〜5本、ファイルやメモで一緒に渡してください。口調の説明より、お手本のほうが何倍も伝わります。</div>
+<div class="tip"><div class="t"><span class="n">2</span>「しないこと」を書く</div>やることより、しないこと（使わない言葉、言い切らないこと、お客さんに絶対しないこと）を書いたほうが、「私っぽくない」は減ります。</div>
+<div class="tip"><div class="t"><span class="n">3</span>直したら、説明書にも1行足す</div>出力を見て「あれ？」と思ったら、その場で直すだけでは、次も同じことが起きます。説明書に1行足すと、社員が育ちます。</div>
+<!-- ▼付録：取扱説明書の記入済み見本（マル作成中）。届いたら中身を入れて class="appendix" を外す -->
+<section class="appendix" id="mihon"><h2>付録：取扱説明書の記入済み見本</h2>
+<!-- ここに見本 -->
+</section>
+<h2>ここまで読んで</h2>
+<p>この説明書づくりは、自分でもできます。まずは、任せたい仕事を1つだけに絞って、作ってみてください。</p>
+<p>ただ、やってみると分かります。<br>「私のこと」を言葉にする作業は、自分一人だと意外と難しい。<br>何を大事にしていて、どんな言葉が自分らしくて、何が嫌なのか。<br>聞いてもらって初めて、出てくるものが多いんです。</p>
+<p>私のAI社員づくりは、そこから一緒にやります。<br>聞く（90分）→ 説明書を作る → あなたの画面で一緒に入れて、試して、直す → 2週間伴走。<br>作るのは、社員1人・仕事1つ。「私専用」の実感は、そこから生まれます。</p>
+<p>まずは、今日できるところから試してみてくださいね。<br>途中で分からなくなったら、どこで止まったか、このメッセージに返信して教えてください。<br>一人では難しいな、一緒に作ってほしいなと思った方には、AI社員づくりの個別サポートもしています。</p>
+<p>自分の状態を整理したい人は、無料の診断（12項目）もあります。</p>
+<a class="diag" href="https://yuwa-bloom-realm.github.io/yuwa-world/ai-shain/">https://yuwa-bloom-realm.github.io/yuwa-world/ai-shain/</a>
+<p class="sign">桜庭ゆわ</p>
+</main><script>
+document.querySelectorAll('.copy button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.closest('.copy').querySelector('pre').getAttribute('data-copy');
+    function ok(){b.textContent='コピーしました';b.classList.add('done');setTimeout(function(){b.textContent='コピーする';b.classList.remove('done')},1800)}
+    function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+  });
+});
+document.querySelectorAll('ul.check li').forEach(function(li){li.addEventListener('click',function(){li.classList.toggle('on')})});
+</script></body></html>
