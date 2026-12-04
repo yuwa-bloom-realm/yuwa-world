@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a1324">
+<title>AI社員の資料④ AIと著作権・商標｜桜庭ゆわ</title>
+<style>
+:root{--bg:#0a1324;--card:#111e36;--card2:#0e1a2f;--line:#1f3354;--tq:#40e0d0;--tq2:#7ff5ea;--tx:#e9eff7;--sub:#a9b8cc;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#123a4a 0%,var(--bg) 60%) fixed,var(--bg);color:var(--tx);
+font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-size:17px;line-height:1.95;letter-spacing:.02em}
+.wrap{max-width:640px;margin:0 auto;padding:28px 20px 64px}
+.badge{display:inline-block;font-size:12px;letter-spacing:.12em;color:var(--tq);border:1px solid var(--tq);border-radius:999px;padding:2px 12px;margin-bottom:14px;box-shadow:0 0 12px rgba(64,224,208,.35)}
+h1{font-size:23px;line-height:1.55;margin:0 0 10px;color:#fff;text-shadow:0 0 14px rgba(64,224,208,.35)}
+.subtitle{font-size:16px;color:var(--tq2);margin:0 0 28px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+h2{font-size:19px;line-height:1.6;margin:44px 0 14px;padding-left:12px;border-left:4px solid var(--tq);color:#fff}
+p{margin:0 0 18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 20px}
+ul.dots,ul.check{list-style:none;padding:0;margin:0 0 20px}
+ul.dots li{position:relative;padding:10px 14px 10px 30px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;line-height:1.75}
+ul.dots li:before{content:"";position:absolute;left:13px;top:21px;width:7px;height:7px;border-radius:50%;background:var(--tq);box-shadow:0 0 8px var(--tq)}
+ul.check li{position:relative;padding:12px 14px 12px 46px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;line-height:1.75;cursor:pointer;user-select:none;-webkit-user-select:none}
+ul.check li:before{content:"";position:absolute;left:14px;top:15px;width:20px;height:20px;border:2px solid var(--tq);border-radius:6px}
+ul.check li.on{opacity:.6}
+ul.check li.on:after{content:"✓";position:absolute;left:18px;top:9px;color:var(--tq);font-weight:bold;font-size:18px}
+.hint{font-size:13px;color:var(--sub);margin:-12px 0 20px}
+.boss{font-weight:bold;color:var(--tq2);margin:0 0 10px}
+ol.steps{list-style:none;padding:0;margin:0 0 20px;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:10px 14px 10px 50px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;line-height:1.75}
+ol.steps li:before{content:counter(s);position:absolute;left:14px;top:10px;width:26px;height:26px;border-radius:50%;background:var(--tq);color:#06202a;font-weight:bold;text-align:center;line-height:26px;font-size:14px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.tip .t{font-weight:bold;color:#fff;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.tip .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tq);color:#06202a;text-align:center;line-height:26px;font-size:14px}
+.copy{position:relative;background:var(--card2);border:1px solid var(--tq);border-radius:14px;margin:0 0 22px;box-shadow:0 0 18px rgba(64,224,208,.15)}
+.copy .lbl{display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 16px;border-bottom:1px dashed var(--line);font-size:13px;color:var(--tq2)}
+.copy pre{margin:0;padding:14px 16px 16px;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;line-height:1.85;color:var(--tx)}
+.copy button{font:inherit;font-size:14px;font-weight:bold;color:#06202a;background:var(--tq);border:0;border-radius:999px;padding:7px 16px;cursor:pointer}
+.copy button.done{background:#fff}
+.ptitle{font-weight:bold;color:#fff;margin:26px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;line-height:1.6}
+.note{font-size:14px;color:var(--sub);background:rgba(255,255,255,.03);border-radius:12px;padding:12px 14px;margin:0 0 20px}
+figure{margin:0 0 18px}
+figure img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+.diag{display:block;word-break:break-all;color:var(--tq);background:var(--card);border:1px solid var(--tq);border-radius:12px;padding:12px 14px;text-decoration:none;font-size:14px;margin:0 0 18px}
+.sign{text-align:right;margin-top:36px;font-size:18px;color:var(--tq2);letter-spacing:.15em}
+strong{color:var(--tq2)}
+.appendix{display:none}
+.sub{display:block;font-size:14px;color:var(--sub);margin-top:4px}
+.cat{font-weight:bold;color:var(--tq2);margin:26px 0 8px;font-size:16px}
+ol.nums{list-style:none;padding:0;margin:0 0 10px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+ol.nums li{display:flex;gap:12px;padding:10px 14px;border-top:1px solid var(--line);line-height:1.7;font-size:16px}
+ol.nums li:first-child{border-top:0}
+ol.nums .n{flex:none;min-width:28px;height:24px;margin-top:2px;border-radius:999px;background:rgba(64,224,208,.15);color:var(--tq);font-size:13px;font-weight:bold;text-align:center;line-height:24px}
+</style></head>
+<body><main class="wrap">
+<div class="badge">AI社員の資料 ④</div><h1>AI社員 資料④ AIと著作権・商標 〜出す前にやる確認のしかた〜</h1>
+<div class="note">（桜庭ゆわの実録をもとにした、実務の確認手順です。法律の専門家による助言ではありません。大きな判断の前に迷ったら、弁理士・弁護士に相談してください）</div>
+<h2>はじめに</h2>
+<p>AIを使うときに、私が最初に気になったのが著作権でした。<br>「AIが作った文章や画像って、仕事に使っていいの？」<br>「誰かの作品に似てたら、どうなるの？」</p>
+<p>AIに聞くと「大丈夫です」と返ってくることもあります。<br>でも、その「大丈夫」を、そのまま信じないことが一番大事でした。<br>この資料は、私が実際にやっている確認のしかたをまとめたものです。</p>
+<h2>1. AIが作ったものの著作権、基本の考え方</h2>
+<ul class="dots"><li>著作権は「人が創作したもの」に発生するのが基本です。</li><li>AIが自動で出しただけの文章や画像は、そのままでは著作権で守られにくいと言われています。</li><li>逆に言うと、自分で指示を出し、選び、直し、組み立てた部分には、自分の工夫が入っています。</li><li>「AIが作ったから全部OK」でも「全部ダメ」でもありません。グレーな部分があることを知った上で、確認しながら使うのが実務です。</li></ul>
+<h2>2. 一番怖いのは「似てしまう」こと</h2>
+<p>AIは、世の中のたくさんの作品を見て学んでいます。<br>だから、頼んでもいないのに、有名なキャラクターや歌詞、誰かの文章に似たものが出てくることがあります。</p>
+<p>出す前に、私がやっている確認はこの3つです。</p>
+<ol class="steps"><li>歌詞・有名なフレーズ・他人の文章を、そのまま使っていないか</li><li>画像は、画像検索で似たものが出てこないか</li><li>キャラクターの見た目が、既存の有名キャラに寄っていないか</li></ol>
+<p>似ていると感じたら、直すか、使わない。これだけで、事故の多くは防げます。</p>
+<h2>3. 名前は「商標」の世界</h2>
+<p>メソッド名や商品名、屋号は、著作権ではなく商標の問題になります。<br>気に入った名前でも、先に同じ名前で商標を取っている人がいれば、使えないことがあります。</p>
+<p>私が「AMASTELLA（アマステラ）」という名前を決めたとき、やったことはこれです。</p>
+<ol class="steps"><li>検索して、同じ名前のものが世の中にないか調べた<span class="sub">（同じ名前の海外のクルーズ船があることが分かりました。分野はまったく違いました）</span></li><li>日本の商標データベース（J-PlatPat）で調べる手順を確認した</li><li>表記を「アマステラ by 桜庭ゆわ」のように、自分と結びつける形を考えた</li></ol>
+<p>名前は、愛着がわいてから変えるのが一番つらいです。<br>だから、使い始める前に調べる。これが順番です。</p>
+<h2>4. AIの「大丈夫です」を信じない</h2>
+<p>AIは、知らないことを自信たっぷりに言うことがあります。<br>著作権や商標みたいな「間違えたら取り返しがつかないこと」は、特にそうです。</p>
+<p>私のやり方:</p>
+<ul class="dots"><li>1人のAIの答えで決めない。別のAIにも聞いて、答えが一致するか見る（ダブルチェック）</li><li>最後は、公式の情報（文化庁のページ、特許庁のJ-PlatPatなど）で確かめる</li><li>それでも判断がつかないものは、専門家に聞くまで「出さない」</li></ul>
+<p>AIは便利な相棒です。でも、責任を取るのは自分。<br>だからこそ、確認の役を分ける仕組みが要ります。</p>
+<h2>5. 出す前のチェックリスト（私の実物）</h2>
+<ul class="check"><li>他人の文章・歌詞・フレーズをそのまま使っていない</li><li>画像が既存の作品やキャラクターに似ていないか、検索で見た</li><li>人の顔写真や個人が分かる情報を、本人の許可なく入れていない</li><li>名前（商品名・メソッド名）は、商標データベースで調べた</li><li>AIの答えを、別のAIか公式情報で確かめた</li><li>迷うものは、出さずに置いてある</li></ul>
+<p class="hint">タップすると、チェックを入れられます</p>
+<h2>おわりに</h2>
+<p>著作権が怖いから、AIを使わない。<br>それはもったいないと思います。</p>
+<p>怖い所が分かれば、確認のしかたが作れます。<br>確認のしかたがあれば、安心して使えます。</p>
+<p>私がAI社員たちと毎日仕事ができているのは、<br>「大丈夫」と言い合うからではなく、<br>お互いの間違いを見つけ合う仕組みを作ったからです。</p>
+<p class="sign">桜庭ゆわ</p>
+</main><script>
+document.querySelectorAll('.copy button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.closest('.copy').querySelector('pre').getAttribute('data-copy');
+    function ok(){b.textContent='コピーしました';b.classList.add('done');setTimeout(function(){b.textContent='コピーする';b.classList.remove('done')},1800)}
+    function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}
+  });
+});
+document.querySelectorAll('ul.check li').forEach(function(li){li.addEventListener('click',function(){li.classList.toggle('on')})});
+</script></body></html>
