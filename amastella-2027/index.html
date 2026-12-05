@@ -440,7 +440,7 @@ var body='【AMASTELLA 2027 お申し込み】\n'
 +'同意：特商法表記・プライバシーポリシー・募集概要に同意';
 var d=new URLSearchParams(new FormData(f));d.delete('website');
 d.set('message',body);d.set('soudan','AMASTELLA 2027 申込');d.append('page','AMASTELLA 2027 申込');
-fetch('https://script.google.com/macros/s/AKfycbwNEAcFgN6OmwWKy4Xlrx8Zu2qKQ2IXFu1XPCVLe-fpgjbJ7fVxupwSU-I4QPVUAvHY1A/exec',{method:'POST',mode:'no-cors',body:d})
+fetch('https://script.google.com/macros/s/AKfycbyWOMl0o9WaYjB4ed75Pa-HDk6ZQ_EXNCyFxYrMepYo7qvGfZE5VNzCR4H4CIZVLmI/exec',{method:'POST',mode:'no-cors',body:d})
 .then(function(){f.style.display='none';document.getElementById('thanks').style.display='block';})
 .catch(function(){m.textContent='送れませんでした。電波のよい所で、もう一度お試しください。';b.disabled=false;b.textContent='申し込む（19,800円・税込）';});
 });
