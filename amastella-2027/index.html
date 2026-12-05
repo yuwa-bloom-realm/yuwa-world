@@ -169,9 +169,15 @@ footer{text-align:center;font-size:12.5px;color:var(--sub);padding:30px 22px 110
 footer a{color:var(--sub);margin:0 8px}
 .float{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,130px);padding:13px 26px;border-radius:999px;background:linear-gradient(135deg,#e8c97e,#b98d3c);color:#0b1030;text-decoration:none;font-weight:bold;letter-spacing:.08em;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.45),0 0 18px rgba(217,181,106,.4);transition:transform .35s;white-space:nowrap;z-index:10}
 .float.on{transform:translate(-50%,0)}
+/* 申込ボタンのキラーン */
+.cta,.float,.form button{position:relative;overflow:hidden}
+.cta:after,.float:after,.form button:after{content:"";position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.15) 30%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.15) 70%,transparent 100%);transform:skewX(-20deg);animation:kiran 3.2s ease-in-out infinite;pointer-events:none}
+.float:after{animation-delay:1.2s}.form button:after{animation-delay:.6s}
+@keyframes kiran{0%{left:-60%}35%{left:130%}100%{left:130%}}
+.form button:disabled:after{animation:none;opacity:0}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
 .js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.sky:before,.sky:after,.orb,.hero .scroll:after{animation:none}.fi{animation:none;opacity:1}.js .rv{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.sky:before,.sky:after,.orb,.hero .scroll:after,.cta:after,.float:after,.form button:after{animation:none}.fi{animation:none;opacity:1}.js .rv{opacity:1;transform:none;transition:none}}
 </style>
 <script>document.documentElement.className+=' js';</script>
 </head>
