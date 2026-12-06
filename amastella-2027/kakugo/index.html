@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#060a20">
+<title>覚悟の扉｜AMASTELLA 2027｜桜庭ゆわ</title>
+<meta name="description" content="AMASTELLA 2027のご案内の手前にある、小さな扉です。">
+<meta property="og:title" content="覚悟の扉｜AMASTELLA 2027">
+<meta property="og:description" content="誰にでも開けてほしいわけではありません。AMASTELLA 2027のご案内の手前にある、小さな扉です。">
+<meta property="og:image" content="https://yuwa-bloom-realm.github.io/yuwa-world/amastella-2027/images/amastella2027-poster.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--navy:#060a20;--card:rgba(16,24,62,.74);--gold:#d9b56a;--gold2:#f1dca4;--ivory:#f7f1e3;--tq:#5fd0c6;--tq2:rgba(95,208,198,.35);--tx:#eef0f8;--sub:#b3bad6;--line:rgba(217,181,106,.3)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;color:var(--tx);background:var(--navy);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:clamp(16px,4.4vw,19px);line-height:2.1;letter-spacing:.04em;-webkit-font-smoothing:antialiased;overflow:hidden}
+.sky{position:fixed;inset:0;z-index:0;background:radial-gradient(900px 520px at 50% -140px,#22306f 0%,transparent 70%),radial-gradient(700px 420px at 0% 100%,#0f3a4a 0%,transparent 70%),radial-gradient(700px 420px at 100% 80%,#1b1548 0%,transparent 70%),linear-gradient(#060a20,#0a1030)}
+.sky:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 72% 9%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 38% 34%,#f1dca4 50%,transparent 51%),radial-gradient(1px 1px at 88% 41%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 22% 63%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 61% 72%,#9fe7e0 50%,transparent 51%),radial-gradient(1px 1px at 8% 88%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 93% 84%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 50% 55%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 79% 25%,#fff 50%,transparent 51%);animation:tw 6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.45}to{opacity:1}}
+.glow{position:fixed;left:50%;top:46%;width:min(130vw,780px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(241,220,164,.16) 0%,rgba(95,208,198,.08) 34%,transparent 62%);animation:breathe 9s ease-in-out infinite;z-index:0;pointer-events:none;transition:background 2s}
+@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(.94)}50%{transform:translate(-50%,-50%) scale(1.05)}}
+body.final .glow{background:radial-gradient(circle,rgba(95,208,198,.28) 0%,rgba(241,220,164,.1) 36%,transparent 64%)}
+
+.stage{position:fixed;inset:0;z-index:1}
+.scr{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s linear 1.1s}
+.scr.on{opacity:1;visibility:visible;transition:opacity 1.1s ease .35s,visibility 0s}
+.in{margin:auto;width:100%;max-width:520px;padding:calc(64px + env(safe-area-inset-top)) 20px calc(60px + env(safe-area-inset-bottom));text-align:center}
+.in p{margin:0 0 1.5em}
+.ln{opacity:0;transform:translateY(10px);transition:opacity 1.2s ease,transform 1.2s ease}
+.scr.on .ln.show{opacity:1;transform:none}
+.mark{display:block;color:var(--gold);font-size:13px;letter-spacing:.4em;margin:0 0 30px}
+.lab{display:block;font-family:"Cormorant Garamond","Times New Roman",serif;font-size:13px;letter-spacing:.42em;color:var(--tq);margin:0 0 26px}
+.q{font-size:clamp(18px,5.3vw,25px);color:var(--ivory);line-height:1.95}
+.g{color:var(--gold2)}
+.soft{color:var(--sub);font-size:17px}
+.inner{color:var(--gold2);font-size:clamp(20px,5.6vw,23px)}
+
+.next{display:inline-block;margin-top:14px;padding:13px 44px 13px 50px;font:inherit;font-size:16px;letter-spacing:.4em;color:var(--gold2);background:transparent;border:1px solid var(--line);border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .3s,border-color .3s}
+.next:active{background:rgba(217,181,106,.12);border-color:var(--gold)}
+.next:disabled{pointer-events:none}
+
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:340px;margin:8px auto 36px}
+.nums button{aspect-ratio:1;font-family:"Cormorant Garamond","Times New Roman",serif;font-size:26px;color:var(--ivory);background:var(--card);border:1px solid var(--line);border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .4s;padding:0}
+.nums button.sel{color:var(--navy);background:var(--gold);border-color:var(--gold);box-shadow:0 0 22px rgba(217,181,106,.6)}
+.nums.done button:not(.sel){opacity:.35}
+.after{max-height:0;overflow:hidden;opacity:0;transition:opacity 1.4s ease .2s,max-height 1.4s ease}
+.after.open{max-height:900px;opacity:1}
+.youpt{font-size:15px;color:var(--tq);letter-spacing:.2em;margin-bottom:18px!important}
+
+.dots{position:fixed;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:9px;z-index:2;transition:opacity 1s}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(179,186,214,.3);transition:all .6s}
+.dots i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+body.final .dots{opacity:0}
+
+/* 扉 */
+.door-wrap{margin:30px auto 34px;width:170px;height:250px;perspective:700px;position:relative;opacity:0;transform:scale(.9);transition:opacity 2.2s ease,transform 2.2s ease}
+.door-wrap.show{opacity:1;transform:none}
+.door-wrap:before{content:"";position:absolute;inset:-40px -50px;border-radius:50%;background:radial-gradient(circle,rgba(95,208,198,.45),transparent 65%);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+.frame{position:absolute;inset:0;border-radius:85px 85px 6px 6px;border:2px solid var(--gold);box-shadow:0 0 20px rgba(217,181,106,.5),inset 0 0 30px rgba(95,208,198,.3);background:radial-gradient(circle at 50% 40%,#fdfaf0 0%,#f1dca4 25%,#5fd0c6 60%,#0f3a4a 100%);overflow:hidden}
+.leaf{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(160deg,#4fc3b9,#1e7f80 60%,#135a60);transition:transform 2.6s cubic-bezier(.5,.05,.25,1)}
+.leaf.l{left:0;border-radius:85px 0 0 6px;transform-origin:left center;border-right:1px solid rgba(241,220,164,.6)}
+.leaf.r{right:0;border-radius:0 85px 6px 0;transform-origin:right center;border-left:1px solid rgba(241,220,164,.6)}
+.leaf:before{content:"";position:absolute;left:18%;right:18%;top:22%;bottom:12%;border:1px solid rgba(241,220,164,.45);border-radius:40px 40px 3px 3px}
+.leaf.l:before{border-radius:60px 4px 3px 3px}.leaf.r:before{border-radius:4px 60px 3px 3px}
+.leaf.l:after,.leaf.r:after{content:"";position:absolute;top:56%;width:7px;height:7px;border-radius:50%;background:var(--gold2);box-shadow:0 0 6px var(--gold)}
+.leaf.l:after{right:9px}.leaf.r:after{left:9px}
+.star{position:absolute;left:50%;top:18px;transform:translateX(-50%);color:var(--gold2);font-size:18px;z-index:2;text-shadow:0 0 10px var(--gold);transition:opacity 1.5s}
+.door-wrap.open .leaf.l{transform:rotateY(-78deg)}
+.door-wrap.open .leaf.r{transform:rotateY(78deg)}
+.door-wrap.open .star{opacity:0}
+
+.go{display:inline-block;padding:17px 30px;font-size:clamp(16px,4.6vw,18px);letter-spacing:.12em;line-height:1.5;color:var(--navy);text-decoration:none;background:linear-gradient(135deg,#7fe0d7,#5fd0c6 50%,#3fb3aa);border-radius:999px;box-shadow:0 0 0 1px rgba(241,220,164,.6),0 0 30px rgba(95,208,198,.55);opacity:0;transform:translateY(10px);transition:opacity 1.4s ease,transform 1.4s ease;pointer-events:none}
+.go.show{opacity:1;transform:none;pointer-events:auto}
+.go:active{filter:brightness(1.1)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="glow"></div>
+
+<main class="stage">
+
+<!-- 画面1・冒頭 -->
+<section class="scr" data-i="0"><div class="in">
+<span class="mark ln">✦</span>
+<p class="ln q">ここは、<span class="g">AMASTELLA 2027</span>の<br>ご案内の手前にある、<br>小さな扉です。</p>
+<p class="ln">誰にでも開けてほしいわけではありません。<br>読むだけのページでもありません。</p>
+<p class="ln">いくつか質問をします。<br>答えは、誰にも見せなくていい。<br><span class="g">あなたが、あなたに答えてください。</span></p>
+<button class="next ln" type="button">次へ</button>
+</div></section>
+
+<!-- 画面2・問い1 -->
+<section class="scr" data-i="1"><div class="in">
+<span class="lab ln">QUESTION 1</span>
+<p class="ln q">もし来年も、<br>今年とまったく同じ一年だったら。</p>
+<p class="ln q g">あなたは、満足ですか？</p>
+<button class="next ln" type="button">次へ</button>
+</div></section>
+
+<!-- 画面3・問い2 -->
+<section class="scr" data-i="2"><div class="in">
+<span class="lab ln">QUESTION 2</span>
+<p class="ln q">変わりたいと言いながら、<br>変わらないことで、<br>守っているものはありませんか？</p>
+<p class="ln">守れるものがあるのは、悪いことじゃない。</p>
+<p class="ln q g">でも、それが本当に、<br>守りたいものですか？</p>
+<button class="next ln" type="button">次へ</button>
+</div></section>
+
+<!-- 画面4・問い3 -->
+<section class="scr" data-i="3"><div class="in">
+<span class="lab ln">QUESTION 3</span>
+<p class="ln q">自分を苦しめてきたものを、<br>もう手放していいのに、<br>ずっと握りしめていませんか？</p>
+<p class="ln">幸せになっていい。<br>もっと受け取っていい。</p>
+<p class="ln q g">そんな許可を、<br>自分に出していますか？</p>
+<p class="ln soft">……私も、できていませんでした。</p>
+<button class="next ln" type="button">次へ</button>
+</div></section>
+
+<!-- 画面5・問い4 -->
+<section class="scr" data-i="4"><div class="in">
+<span class="lab ln">QUESTION 4</span>
+<p class="ln q">「私は、受け取る許可ができてる」<br>って思いますか？</p>
+<p class="ln">では、もう一度聞きます。<br><span class="g">あなたは、今の人生に満足していますか？</span></p>
+<p class="ln soft">満足なら、ここで閉じて大丈夫。</p>
+<p class="ln">でも、もし心のどこかで、</p>
+<p class="ln inner">「まだ、こんなもんじゃない」</p>
+<p class="ln">と思ったなら。<br><br>もう少しだけ、私と話をしましょう。</p>
+<button class="next ln" type="button">次へ</button>
+</div></section>
+
+<!-- 画面6・問い5（本気度タップ） -->
+<section class="scr" data-i="5"><div class="in">
+<span class="lab ln">QUESTION 5</span>
+<p class="ln">では、聞かせてください。</p>
+<p class="ln q">今のあなたの本気度は、<br><span class="g">10点中、何点</span>ですか？</p>
+<div class="nums ln" id="nums">
+<button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button><button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">10</button>
+</div>
+<div class="after" id="after">
+<p class="youpt" id="youpt"></p>
+<p class="q">その点数を、<br>1点だけ上げるとしたら。<br><span class="g">あなたは、何をしますか？</span></p>
+<p>心の中で、<br>一つだけ決めてみてください。</p>
+<button class="next" type="button" id="next5">次へ</button>
+</div>
+</div></section>
+
+<!-- 画面7・問い6 -->
+<section class="scr" data-i="6"><div class="in">
+<span class="lab ln">LAST QUESTION</span>
+<p class="ln">最後の質問です。</p>
+<p class="ln q">あなたは、<br>変わりたいのですか？</p>
+<p class="ln q g">それとも、<br>変わりたいと思っている自分で<br>いたいのですか？</p>
+<button class="next ln" type="button">次へ</button>
+</div></section>
+
+<!-- 画面8・締め＋扉 -->
+<section class="scr" data-i="7"><div class="in">
+<span class="mark ln">✦</span>
+<p class="ln q">あなたの人生を選べるのは、<br>あなただけです。</p>
+<p class="ln g">だから、あなた自身を<br>愛してあげてください。</p>
+<p class="ln">ここまで読んで、<br>あなたは何を思いましたか？</p>
+<p class="ln">来年こそは、と願いましたか？<br><span class="g">それとも、今日から、と決めましたか？</span></p>
+<p class="ln">私は、あなたに<br>変わることを強制しません。<br>でも、あなたが<br>本気で変わると決めたなら、<br>私も本気であなたと向き合います。</p>
+<p class="ln q">さあ、あなたは<br>どうしますか？</p>
+<div class="door-wrap" id="door" aria-hidden="true">
+<div class="frame"><div class="leaf l"></div><div class="leaf r"></div></div><span class="star">✦</span>
+</div>
+<a class="go" id="go" href="https://yuwa-bloom-realm.github.io/yuwa-world/amastella-2027/">私は、私の人生を迎えにいく</a>
+</div></section>
+
+</main>
+<nav class="dots" id="dots" aria-hidden="true"></nav>
+
+<script>
+(function(){
+  var scrs=[].slice.call(document.querySelectorAll('.scr'));
+  var dots=document.getElementById('dots');
+  var cur=-1, timers=[];
+  scrs.forEach(function(){dots.appendChild(document.createElement('i'))});
+  var di=[].slice.call(dots.children);
+
+  function clear(){timers.forEach(clearTimeout);timers=[]}
+  function show(n){
+    clear();
+    if(cur>=0){scrs[cur].classList.remove('on')}
+    cur=n;
+    var s=scrs[n];
+    s.scrollTop=0;
+    [].slice.call(s.querySelectorAll('.ln')).forEach(function(el){el.classList.remove('show')});
+    s.classList.add('on');
+    di.forEach(function(d,i){d.classList.toggle('on',i===n)});
+    var lines=[].slice.call(s.querySelectorAll('.ln'));
+    var t=900;
+    lines.forEach(function(el){
+      timers.push(setTimeout(function(){el.classList.add('show')},t));
+      t+= el.classList.contains('next') ? 400 : 1100;
+    });
+    if(n===scrs.length-1){
+      document.body.classList.add('final');
+      timers.push(setTimeout(function(){
+        var d=document.getElementById('door');
+        d.classList.add('show');
+        d.scrollIntoView({behavior:'smooth',block:'center'});
+      },t+400));
+      timers.push(setTimeout(function(){document.getElementById('door').classList.add('open')},t+2600));
+      timers.push(setTimeout(function(){document.getElementById('go').classList.add('show')},t+4600));
+    }
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.next');
+    if(b && cur<scrs.length-1){b.disabled=true;show(cur+1);setTimeout(function(){b.disabled=false},1500)}
+  });
+
+  // 本気度タップ（合否なし・何点でも進める）
+  var nums=document.getElementById('nums');
+  [].slice.call(nums.querySelectorAll('button')).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      [].slice.call(nums.querySelectorAll('button')).forEach(function(x){x.classList.remove('sel')});
+      btn.classList.add('sel');nums.classList.add('done');
+      document.getElementById('youpt').textContent='あなたの今の本気度　'+btn.textContent+'点';
+      var a=document.getElementById('after');
+      if(!a.classList.contains('open')){
+        a.classList.add('open');
+        setTimeout(function(){a.scrollIntoView({behavior:'smooth',block:'start'})},500);
+      }
+    });
+  });
+
+  show(0);
+})();
+</script>
+</body></html>
