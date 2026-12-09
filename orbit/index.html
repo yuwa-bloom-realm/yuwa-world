@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#060a20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ORBIT">
+<title>ORBIT｜桜庭ゆわ</title>
+<style>
+:root{--navy:#060a20;--card:rgba(16,24,62,.8);--gold:#d9b56a;--gold2:#f1dca4;--ivory:#f7f1e3;--tq:#5fd0c6;--tq2:rgba(95,208,198,.35);--tx:#eef0f8;--sub:#b3bad6;--line:rgba(217,181,106,.3)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;color:var(--tx);background:var(--navy);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:16px;line-height:1.9;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
+.sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 520px at 50% -140px,#22306f 0%,transparent 70%),radial-gradient(700px 420px at 0% 100%,#0f3a4a 0%,transparent 70%),linear-gradient(#060a20,#0a1030)}
+.sky:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 72% 9%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 38% 34%,#f1dca4 50%,transparent 51%),radial-gradient(1px 1px at 88% 41%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 22% 63%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 61% 72%,#9fe7e0 50%,transparent 51%),radial-gradient(1px 1px at 8% 88%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 93% 84%,#fff 50%,transparent 51%);animation:tw 6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.45}to{opacity:1}}
+.wrap{max-width:620px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:5;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;text-align:center;background:linear-gradient(rgba(6,10,32,.96),rgba(6,10,32,.82));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.logo{font-family:"Cormorant Garamond","Times New Roman",serif;font-size:26px;letter-spacing:.42em;padding-left:.42em;color:var(--gold);text-shadow:0 0 16px rgba(217,181,106,.45);line-height:1.2}
+.logo:before{content:"";display:inline-block;width:10px;height:10px;border:1px solid var(--tq);border-radius:50%;margin-right:10px;vertical-align:middle;box-shadow:0 0 8px var(--tq)}
+.who{font-size:13px;color:var(--sub);letter-spacing:.12em}
+.back{position:absolute;left:14px;top:calc(16px + env(safe-area-inset-top));color:var(--gold2);background:none;border:0;font:inherit;font-size:14px;cursor:pointer;padding:6px}
+main{flex:1;padding:18px 16px 12px}
+.intro{text-align:center;font-size:13.5px;color:var(--sub);line-height:1.9;margin:4px 0 22px}
+.day{text-align:center;font-size:12px;color:var(--sub);letter-spacing:.12em;margin:22px 0 10px}
+.msg{display:flex;margin:0 0 12px}
+.msg .b{max-width:84%;padding:12px 15px;border-radius:16px;white-space:pre-wrap;word-break:break-word;font-size:15.5px;line-height:1.85}
+.msg .t{font-size:11px;color:var(--sub);align-self:flex-end;margin:0 6px;white-space:nowrap}
+.msg.me{flex-direction:row-reverse}
+.msg.me .b{background:linear-gradient(135deg,rgba(217,181,106,.22),rgba(217,181,106,.12));border:1px solid rgba(217,181,106,.45);border-bottom-right-radius:4px;color:var(--ivory)}
+.msg.you .b{background:var(--card);border:1px solid var(--tq2);border-bottom-left-radius:4px}
+.msg.you .nm{display:block;font-size:11.5px;color:var(--tq);letter-spacing:.12em;margin-bottom:2px}
+.empty{text-align:center;color:var(--sub);font-size:14px;margin:50px 0}
+.bar{position:sticky;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(rgba(6,10,32,.82),rgba(6,10,32,.97));border-top:1px solid var(--line);display:flex;gap:8px;align-items:flex-end}
+.bar textarea{flex:1;font:inherit;font-size:16px;line-height:1.6;color:var(--tx);background:rgba(6,10,32,.9);border:1px solid var(--line);border-radius:14px;padding:10px 12px;resize:none;max-height:40vh;min-height:46px}
+.bar textarea:focus{outline:none;border-color:var(--gold)}
+.send{flex:none;height:46px;padding:0 18px;border:0;border-radius:14px;background:linear-gradient(135deg,#e8c97e,#b98d3c);color:#0b1030;font:inherit;font-weight:bold;letter-spacing:.1em;cursor:pointer}
+.send:disabled{opacity:.5}
+.closed{text-align:center;color:var(--gold2);font-size:14px;padding:16px;border-top:1px solid var(--line)}
+.note{text-align:center;font-size:13px;color:#f3a6a6;min-height:0;margin:0}
+.center{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;color:var(--sub);line-height:2}
+/* ゆわの部屋 */
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:12px;padding:14px 14px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.list .n{flex:1;font-size:16px;color:var(--ivory)}
+.list .n small{display:block;font-size:12px;color:var(--sub)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--tq);box-shadow:0 0 8px var(--tq);flex:none}
+.tag{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 20px}
+.box h3{margin:0 0 10px;font-weight:normal;font-size:15px;color:var(--gold2);letter-spacing:.1em}
+.box input{display:block;width:100%;margin:0 0 10px;font:inherit;font-size:16px;color:var(--tx);background:rgba(6,10,32,.9);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.box label{display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 10px}
+.box .send{width:100%}
+.keybox{font-size:13px;word-break:break-all;background:rgba(6,10,32,.9);border:1px dashed var(--tq2);border-radius:10px;padding:10px;margin:10px 0 0;color:var(--ivory)}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 14px}
+.tools button{font:inherit;font-size:13px;color:var(--gold2);background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="wrap" id="app"><div class="center">読み込んでいます…</div></div>
+
+<script>
+(function(){
+'use strict';
+// ↓ GASを「デプロイ」したときのURL
+var API = '';
+
+var app = document.getElementById('app');
+var qs = new URLSearchParams(location.search);
+var store = {get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var K = qs.get('k') || '', ADMIN = qs.get('admin') || '';
+if (K) store.set('orbit_k', K); else if (!ADMIN) K = store.get('orbit_k') || '';
+if (ADMIN) store.set('orbit_admin', ADMIN);
+// アドレス欄から鍵を消しておく（ホーム画面に追加しても、鍵は端末に残る）
+if (qs.get('k') || qs.get('admin')) { try { history.replaceState(null, '', location.pathname + location.hash); } catch(e){} }
+
+function api(body){
+  if (!API) return Promise.reject(new Error('noapi'));
+  return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+    .then(function(r){return r.json()})
+    .then(function(j){ if(!j.ok) throw new Error(j.error||'error'); return j; });
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad(n){return n<10?'0'+n:''+n}
+function dkey(t){var d=new Date(t);return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()}
+function dlabel(t){var d=new Date(t);return (d.getMonth()+1)+'月'+d.getDate()+'日（'+'日月火水木金土'[d.getDay()]+'）'}
+function hm(t){var d=new Date(t);return d.getHours()+':'+pad(d.getMinutes())}
+function errText(e){
+  var m=String(e&&e.message||e);
+  if(m==='notfound') return 'この部屋の鍵が見つかりませんでした。メールに届いたURLから、もう一度開いてください。';
+  if(m==='forbidden') return 'ゆわの部屋の鍵が違います。';
+  if(m==='closed') return 'この部屋のやり取りは終了しました。';
+  if(m==='noapi') return 'ただいま準備中です。';
+  return 'うまく届きませんでした。電波のよい所で、もう一度お試しください。';
+}
+function center(t){app.innerHTML='<header><div class="logo">ORBIT</div></header><div class="center">'+t+'</div>';}
+
+function renderLetters(list, meFrom, youName){
+  if(!list.length) return '<p class="empty">まだお便りはありません。</p>';
+  var h='', last='';
+  list.forEach(function(l){
+    var k=dkey(l.t); if(k!==last){h+='<p class="day">'+dlabel(l.t)+'</p>';last=k;}
+    var me = l.from===meFrom;
+    h+='<div class="msg '+(me?'me':'you')+'"><div class="b">'+(me?'':'<span class="nm">'+esc(youName)+'</span>')+esc(l.text)+'</div><span class="t">'+hm(l.t)+'</span></div>';
+  });
+  return h;
+}
+
+function chat(opts){
+  // opts: title, sub, intro, letters, meFrom, youName, closed, onSend, onBack, tools
+  app.innerHTML =
+    '<header>'+(opts.onBack?'<button class="back" id="bk">‹ 一覧</button>':'')+'<div class="logo">ORBIT</div><div class="who">'+esc(opts.sub)+'</div></header>'+
+    '<main>'+(opts.tools||'')+(opts.intro?'<p class="intro">'+opts.intro+'</p>':'')+'<div id="ls">'+renderLetters(opts.letters,opts.meFrom,opts.youName)+'</div></main>'+
+    (opts.closed&&!opts.forceBar ? '<div class="closed">この部屋のやり取りは終了しました。<br>14日間、ありがとうございました。</div>'
+      : '<p class="note" id="nt"></p><div class="bar"><textarea id="tx" rows="1" placeholder="お便りを書く" maxlength="5000"></textarea><button class="send" id="sd">送る</button></div>');
+  if(opts.onBack) document.getElementById('bk').onclick=opts.onBack;
+  window.scrollTo(0,document.body.scrollHeight);
+  var tx=document.getElementById('tx'), sd=document.getElementById('sd'), nt=document.getElementById('nt');
+  if(!tx) return;
+  var draftKey = 'orbit_draft_'+(opts.draftId||'');
+  tx.value = store.get(draftKey)||'';
+  function grow(){tx.style.height='auto';tx.style.height=Math.min(tx.scrollHeight,window.innerHeight*.4)+'px';}
+  tx.addEventListener('input',function(){grow();store.set(draftKey,tx.value);}); grow();
+  sd.onclick=function(){
+    var t=tx.value.trim(); if(!t) return;
+    sd.disabled=true; sd.textContent='送信中'; nt.textContent='';
+    opts.onSend(t).then(function(letters){
+      tx.value=''; store.set(draftKey,''); grow();
+      document.getElementById('ls').innerHTML=renderLetters(letters,opts.meFrom,opts.youName);
+      window.scrollTo(0,document.body.scrollHeight);
+    }).catch(function(e){nt.textContent=errText(e);})
+    .then(function(){sd.disabled=false;sd.textContent='送る';});
+  };
+}
+
+// ===== お客さんの部屋 =====
+function guest(){
+  if(!K){center('この部屋に入るには、鍵のついたURLが必要です。<br>メールに届いたURLから開いてください。');return;}
+  api({action:'guestLoad',k:K}).then(function(j){
+    var name=j.room.name;
+    chat({
+      sub:name+' さんと、ゆわの部屋',
+      intro:'ここは、あなたとゆわだけの部屋です。<br>書いたお便りは、ほかの誰にも見えません。<br>返事が届いたら、メールでお知らせします。',
+      letters:j.letters, meFrom:'guest', youName:'ゆわ', closed:j.room.status==='closed', draftId:'g',
+      onSend:function(t){return api({action:'guestSend',k:K,text:t}).then(function(r){return r.letters;});}
+    });
+  }).catch(function(e){center(esc(errText(e)));});
+}
+
+// ===== ゆわの部屋 =====
+function adminList(){
+  api({action:'rooms',admin:ADMIN}).then(function(j){
+    var h='<header><div class="logo">ORBIT</div><div class="who">ゆわの部屋</div></header><main>';
+    h+='<div class="box"><h3>✦ 新しい部屋をつくる</h3><input id="nn" placeholder="お名前（例：山田花子）" maxlength="60"><input id="ne" type="email" placeholder="メールアドレス" maxlength="120"><label><input type="checkbox" id="ni" checked style="width:auto;margin:0"> 部屋のURLをメールで送る</label><button class="send" id="nc">つくる</button><div id="nr"></div></div>';
+    if(!j.rooms.length) h+='<p class="empty">まだ部屋はありません。</p>';
+    else h+='<ul class="list">'+j.rooms.map(function(r){
+      return '<li data-id="'+esc(r.id)+'">'+(r.unread?'<span class="dot"></span>':'')+'<span class="n">'+esc(r.name)+'<small>'+(r.last?dlabel(r.last)+' '+hm(r.last):'')+'</small></span>'+(r.status==='closed'?'<span class="tag">終了</span>':'')+'</li>';
+    }).join('')+'</ul>';
+    app.innerHTML=h+'</main>';
+    [].forEach.call(app.querySelectorAll('.list li'),function(li){li.onclick=function(){location.hash=li.getAttribute('data-id');};});
+    document.getElementById('nc').onclick=function(){
+      var b=this, nr=document.getElementById('nr');
+      b.disabled=true;
+      api({action:'create',admin:ADMIN,name:document.getElementById('nn').value,email:document.getElementById('ne').value,invite:document.getElementById('ni').checked})
+        .then(function(r){nr.innerHTML='<div class="keybox">部屋ができました。<br>'+esc(r.url)+'</div>';setTimeout(adminList,2500);})
+        .catch(function(e){nr.innerHTML='<p class="note">'+esc(e.message==='forbidden'?errText(e):String(e.message))+'</p>';b.disabled=false;});
+    };
+  }).catch(function(e){center(esc(errText(e)));});
+}
+
+function adminRoom(id){
+  api({action:'room',admin:ADMIN,id:id}).then(function(j){
+    var closed=j.room.status==='closed';
+    chat({
+      sub:j.room.name+' さん', letters:j.letters, meFrom:'yuwa', youName:j.room.name, draftId:'a_'+id,
+      closed:closed, forceBar:false,
+      tools:'<div class="tools"><button id="cu">鍵のURLをコピー</button><button id="cs">'+(closed?'部屋を再開する':'やり取りを終了する')+'</button></div>',
+      onBack:function(){location.hash='';},
+      onSend:function(t){return api({action:'reply',admin:ADMIN,id:id,text:t}).then(function(r){return r.letters;});}
+    });
+    document.getElementById('cu').onclick=function(){
+      var b=this; (navigator.clipboard?navigator.clipboard.writeText(j.url):Promise.reject()).then(function(){b.textContent='コピーしました';}).catch(function(){prompt('このURLをコピーしてね',j.url);});
+    };
+    document.getElementById('cs').onclick=function(){
+      api({action:'status',admin:ADMIN,id:id,status:closed?'open':'closed'}).then(function(){adminRoom(id);});
+    };
+  }).catch(function(e){center(esc(errText(e))+'<br><br><a href="#" style="color:var(--gold2)">一覧へ</a>');});
+}
+
+function route(){
+  var id=location.hash.replace(/^#/,'');
+  if(id) adminRoom(id); else adminList();
+}
+
+if (ADMIN || (!K && store.get('orbit_admin') && location.hash!=='#guest')) {
+  ADMIN = ADMIN || store.get('orbit_admin');
+  window.addEventListener('hashchange',route); route();
+} else {
+  guest();
+}
+
+// 開いたままでも、新しいお便りを見に行く
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState!=='visible') return;
+  if(ADMIN) route(); else if(K) guest();
+});
+})();
+</script>
+</body></html>
