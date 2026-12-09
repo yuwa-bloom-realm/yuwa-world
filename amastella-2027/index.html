@@ -49,6 +49,18 @@ h2 .en{display:block;font-family:"Cormorant Garamond","Times New Roman",serif;fo
 h2:after{content:"✦";display:block;color:var(--gold);font-size:12px;margin-top:10px}
 .big-q{font-size:clamp(20px,5.8vw,25px);text-align:center;color:var(--ivory);line-height:1.8;margin:70px 0 34px}
 .center{text-align:center}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 12px}
+@media(max-width:560px){.ways{grid-template-columns:1fr}}
+.way{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 14px 14px;text-align:center}
+.way .wn{display:block;font-size:12px;letter-spacing:.3em;color:var(--tq);margin-bottom:4px}
+.way .wt{display:block;font-size:20px;color:var(--gold);letter-spacing:.12em;margin-bottom:8px}
+.way .wd{display:block;font-size:13.5px;color:var(--gold2);margin-bottom:10px;line-height:1.7}
+.way p{margin:0;font-size:14px;line-height:1.85;color:var(--ivory);text-align:center}
+.ways-note{font-size:14px;color:var(--sub);text-align:center;line-height:1.9;margin:0 0 10px}
+.form .way-pick{display:flex;gap:10px;margin-top:8px}
+.form .way-pick label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 6px;border:1px solid var(--line);border-radius:10px;color:var(--tx);font-size:15px;background:rgba(6,10,32,.85)}
+.form .way-pick input{width:18px;height:18px;margin:0;accent-color:#d9b56a;flex:none}
+.form .way-pick label:has(input:checked){border-color:var(--gold);background:rgba(217,181,106,.12)}
 .gold{color:var(--gold2)}
 .qs{list-style:none;padding:0;margin:0 0 28px}
 .qs li{padding:11px 16px 11px 38px;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:9px;line-height:1.75}
@@ -293,10 +305,15 @@ footer a{color:var(--sub);margin:0 8px}
 <section class="rv">
 <h2><span class="en">SESSION</span>あなたのためだけの90〜120分</h2>
 <span class="min en-f">90〜120<small>min</small></span>
-<p class="center" style="font-size:14px;color:var(--sub)">桜庭ゆわとのマンツーマン（Zoom）</p>
+<p class="center" style="font-size:14px;color:var(--sub)">桜庭ゆわとのマンツーマン（Zoom版・文通版）</p>
 <div class="step"><p class="sh"><b>こぼす</b><span>RELEASE</span></p><p>誰にも言えなかったこと。頑張ってきたこと。本当は叶えたかったこと。<br>ここでは、誰かに気を遣う必要はありません。<br>あなたの心の奥にある想いを、ゆっくり聞かせてください。</p></div>
 <div class="step"><p class="sh"><b>浴びる</b><span>RECEIVE</span></p><p>あなたが歩んできた人生と、生まれ持った魅力、これからの可能性。<br>それらを一つの物語に紡ぎ、私の声であなたにお届けします。<br>あなた自身の人生を、言葉と声で受け取る時間です。</p></div>
 <div class="step"><p class="sh"><b>灯す</b><span>LIGHT</span></p><p>2027年、どんな自分で生きていきたいですか？<br>最後に、あなた自身の言葉で、これからの人生に小さな光を灯します。</p></div>
+<div class="ways">
+<div class="way"><span class="wn">ZOOM</span><span class="wt">Zoom版</span><span class="wd">90〜120分</span><p>顔を見ながら、声で。<br>桜庭ゆわと、ゆっくりお話しする時間です。</p></div>
+<div class="way"><span class="wn">LETTERS</span><span class="wt">文通版</span><span class="wd">14日間</span><p>Zoomが苦手な方へ。<br>Zoom版の内容を、そのまま<br>文字のやり取りで進めます。</p></div>
+</div>
+<p class="ways-note">料金はどちらも19,800円（税込）。<br>鑑定・『私の羅針盤』・手紙『2027年の私へ』も、同じ内容でお届けします。</p>
 </section>
 
 <section class="rv" id="gifts">
@@ -373,8 +390,8 @@ footer a{color:var(--sub);margin:0 8px}
 <li><span class="s">STEP 1</span><span class="d">お申し込み<small>このページ下のフォームから</small></span></li>
 <li><span class="s">STEP 2</span><span class="d">お支払い<small>お申し込みから3日以内。お振込先はメールで個別にご案内します</small></span></li>
 <li><span class="s">STEP 3</span><span class="d">日程調整・事前準備</span></li>
-<li><span class="s">STEP 4</span><span class="d">AMASTELLA 90〜120分<small>Zoom・マンツーマン</small></span></li>
-<li><span class="s">STEP 5</span><span class="d">贈り物のお届け<small>セッション終了後7日以内に、羅針盤と手紙をお届けします</small></span></li>
+<li><span class="s">STEP 4</span><span class="d">AMASTELLA<small>Zoom版：90〜120分のマンツーマン<br>文通版：14日間の文字のやり取り</small></span></li>
+<li><span class="s">STEP 5</span><span class="d">贈り物のお届け<small>セッション（文通版はやり取り）終了後7日以内に、羅針盤と手紙をお届けします</small></span></li>
 </ol>
 </section>
 
@@ -384,9 +401,9 @@ footer a{color:var(--sub);margin:0 8px}
 <div class="r"><dt>定員</dt><dd>限定5名様（定員になり次第締め切ります）</dd></div>
 <div class="r"><dt>価格</dt><dd>年末年始特別価格：19,800円（税込）</dd></div>
 <div class="r"><dt>開催期間</dt><dd>2026年12月下旬〜2027年1月</dd></div>
-<div class="r"><dt>形式</dt><dd>Zoom・90〜120分（マンツーマン）</dd></div>
+<div class="r"><dt>形式</dt><dd>Zoom版：Zoom・90〜120分（マンツーマン）<br>文通版：14日間の文字のやり取り（マンツーマン）<br>※料金・お届けする内容は、どちらも同じです</dd></div>
 <div class="r"><dt>お支払い</dt><dd>お申し込みから3日以内（銀行振込。お振込先は個別にご案内します）<br>クレジットカードでのお支払いをご希望の方は、お申し込みフォームのひと言欄でお知らせください。</dd></div>
-<div class="r"><dt>納品</dt><dd>セッション終了後7日以内（羅針盤・手紙）</dd></div>
+<div class="r"><dt>納品</dt><dd>セッション（文通版はやり取り）終了後7日以内（羅針盤・手紙）</dd></div>
 <div class="r"><dt>アプリ利用期間</dt><dd>2027年12月31日まで（利用開始手続き完了後からご利用いただけます）</dd></div>
 <div class="r"><dt>キャンセル</dt><dd>原則として申込後のキャンセル・返金はお受けしておりません。ただし、法令に基づく場合や主催者都合による中止を除きます。</dd></div>
 </dl></div>
@@ -405,7 +422,9 @@ footer a{color:var(--sub);margin:0 8px}
 <label>出生時刻<span class="op">わかれば</span><input name="birthtime" type="time" id="bt"></label>
 <label class="ck"><input type="checkbox" name="birthtime_unknown" id="btu" value="わからない"> 出生時刻がわからない</label>
 <label>出生地<span class="rq">必須</span><input name="birthplace" required maxlength="80" placeholder="例）鹿児島県鹿児島市"><span class="hint">都道府県と市区町村まで（海外の方は国名と都市名）</span></label>
-<label>ご希望の日程<span class="rq">必須</span><textarea name="schedule" required rows="4" maxlength="800" placeholder="例）&#10;第1希望：12月27日 20時〜&#10;第2希望：1月5日 14時〜&#10;平日の夜なら調整しやすいです など"></textarea><span class="hint">2026年12月下旬〜2027年1月の中で、ご都合のよい日時を教えてください</span></label>
+<label>ご希望の形<span class="rq">必須</span></label>
+<div class="way-pick" style="margin:-8px 0 16px"><label><input type="radio" name="way" value="Zoom版" required> Zoom版</label><label><input type="radio" name="way" value="文通版"> 文通版</label></div>
+<label>ご希望の日程<span class="rq">必須</span><textarea name="schedule" required rows="4" maxlength="800" placeholder="例）&#10;第1希望：12月27日 20時〜&#10;第2希望：1月5日 14時〜&#10;平日の夜なら調整しやすいです など"></textarea><span class="hint">2026年12月下旬〜2027年1月の中で、ご都合のよい日時を教えてください（文通版の方は、始めたい日を教えてください）</span></label>
 <label>ゆわへのひと言<span class="op">任意</span><textarea name="note" rows="4" maxlength="2000" placeholder="2027年への想いや、聞いてみたいことなど"></textarea><span class="hint">クレジットカードでのお支払いをご希望の方は、ここにお書きください</span></label>
 <label class="ck"><input type="checkbox" name="agree" id="ag" required value="同意する"> <span>募集概要・<a href="tokushoho.html" target="_blank" rel="noopener">特定商取引法に基づく表記</a>・<a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>を確認し、同意します</span></label>
 <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -442,6 +461,7 @@ e.preventDefault();if(f.website.value)return;
 if(!bt.value&&!btu.checked){m.textContent='出生時刻を入力するか、「わからない」にチェックを入れてください。';bt.focus();return;}
 b.disabled=true;b.textContent='送っています…';m.textContent='';
 var g=function(n){return (f[n]&&f[n].value||'').trim();};
+var wc=f.querySelector('input[name=way]:checked');var wy=wc?wc.value:'';
 var body='【AMASTELLA 2027 お申し込み】\n'
 +'お名前：'+g('name')+'\n'
 +'ローマ字：'+g('romaji')+'\n'
@@ -449,11 +469,12 @@ var body='【AMASTELLA 2027 お申し込み】\n'
 +'生年月日：'+g('birthdate')+'\n'
 +'出生時刻：'+(btu.checked?'わからない':g('birthtime'))+'\n'
 +'出生地：'+g('birthplace')+'\n'
++'ご希望の形：'+wy+'\n'
 +'希望日程：\n'+g('schedule')+'\n'
 +'ひと言：\n'+(g('note')||'（なし）')+'\n'
 +'同意：特商法表記・プライバシーポリシー・募集概要に同意';
 var d=new URLSearchParams(new FormData(f));d.delete('website');
-d.set('message',body);d.set('page','AMASTELLA 2027 申込');
+d.delete('way');d.set('schedule','【'+wy+'】'+g('schedule'));d.set('message',body);d.set('page','AMASTELLA 2027 申込');
 fetch('https://script.google.com/macros/s/AKfycbyWOMl0o9WaYjB4ed75Pa-HDk6ZQ_EXNCyFxYrMepYo7qvGfZE5VNzCR4H4CIZVLmI/exec',{method:'POST',mode:'no-cors',body:d})
 .then(function(){f.style.display='none';document.getElementById('thanks').style.display='block';})
 .catch(function(){m.textContent='送れませんでした。電波のよい所で、もう一度お試しください。';b.disabled=false;b.textContent='申し込む（19,800円・税込）';});
