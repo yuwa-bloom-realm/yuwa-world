@@ -68,6 +68,14 @@ main{flex:1;padding:18px 16px 12px}
 .push b{color:var(--gold2);font-weight:normal}
 .push button{margin-top:8px;font:inherit;font-size:14px;letter-spacing:.1em;color:#0b1030;background:linear-gradient(135deg,#7fe0d6,#3fb3a9);border:0;border-radius:999px;padding:7px 20px;cursor:pointer}
 .push.ok{background:none;border:0;padding:0;font-size:12px;color:var(--sub)}
+/* 押した感 */
+button,.list li{-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s ease,box-shadow .2s ease,filter .12s ease}
+button.press,.list li.press{transform:scale(.93);filter:brightness(1.25);box-shadow:0 0 0 2px var(--tq),0 0 18px rgba(95,208,198,.7)}
+button:disabled{filter:brightness(.85)}
+.spark{position:fixed;z-index:99;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle,#fff 0%,#f1dca4 35%,rgba(95,208,198,.6) 60%,transparent 70%);animation:spark .55s ease-out forwards}
+@keyframes spark{from{transform:scale(.4);opacity:1}to{transform:scale(6);opacity:0}}
+.spark.s2{width:4px;height:4px;margin:-2px 0 0 -2px;background:#f1dca4;box-shadow:0 0 6px #f1dca4;animation:fly .6s ease-out forwards}
+@keyframes fly{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--x),var(--y));opacity:0}}
 </style>
 </head>
 <body>
@@ -259,6 +267,24 @@ function pushUI(){
   };
 }
 pushInit();
+
+// ===== 押した感（光って沈む＋星がはじける） =====
+function pressTarget(t){ while(t && t!==document){ if(t.tagName==='BUTTON' || (t.tagName==='LI' && t.parentNode && /list/.test(t.parentNode.className))) return t; t=t.parentNode; } return null; }
+function sparkle(x,y){
+  var a=document.createElement('i'); a.className='spark'; a.style.left=x+'px'; a.style.top=y+'px'; document.body.appendChild(a);
+  for(var i=0;i<6;i++){ var b=document.createElement('i'), r=i/6*Math.PI*2; b.className='spark s2'; b.style.left=x+'px'; b.style.top=y+'px';
+    b.style.setProperty('--x',Math.cos(r)*34+'px'); b.style.setProperty('--y',Math.sin(r)*34+'px'); document.body.appendChild(b);
+    setTimeout((function(n){return function(){n.remove();};})(b),650); }
+  setTimeout(function(){a.remove();},600);
+}
+function down(e){
+  var el=pressTarget(e.target); if(!el || el.disabled) return;
+  el.classList.add('press');
+  var p=e.touches?e.touches[0]:e; sparkle(p.clientX,p.clientY);
+  setTimeout(function(){el.classList.remove('press');},260);
+}
+if('ontouchstart' in window) document.addEventListener('touchstart',down,{passive:true});
+else document.addEventListener('mousedown',down);
 
 function route(){
   var id=location.hash.replace(/^#/,'');
