@@ -46,6 +46,9 @@ main{flex:1;padding:18px 16px 12px}
 /* ゆわの部屋 */
 .list{list-style:none;margin:0;padding:0}
 .list li{display:flex;align-items:center;gap:12px;padding:14px 14px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.list li{transition:transform .12s,background .12s;-webkit-tap-highlight-color:transparent}
+.list li:active,.list li.tap{transform:scale(.97);background:rgba(95,208,198,.16);border-color:var(--tq)}
+.list li.tap .n small:after{content:' ・ 開いています…';color:var(--tq)}
 .list .n{flex:1;font-size:16px;color:var(--ivory)}
 .list .n small{display:block;font-size:12px;color:var(--sub)}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--tq);box-shadow:0 0 8px var(--tq);flex:none}
@@ -124,7 +127,7 @@ function chat(opts){
     '<main><div id="pushbox"></div>'+(opts.tools||'')+(opts.intro?'<p class="intro">'+opts.intro+'</p>':'')+'<div id="ls">'+renderLetters(opts.letters,opts.meFrom,opts.youName)+'</div></main>'+
     (opts.closed&&!opts.forceBar ? '<div class="closed">この部屋のやり取りは終了しました。<br>14日間、ありがとうございました。</div>'
       : '<p class="note" id="nt"></p><div class="bar"><textarea id="tx" rows="1" placeholder="お便りを書く" maxlength="5000"></textarea><button class="send" id="sd">送る</button></div>');
-  if(opts.onBack) document.getElementById('bk').onclick=opts.onBack;
+  if(opts.onBack){var bk=document.getElementById('bk');bk.onclick=function(){opts.onBack.call(bk);};}
   pushUI();
   window.scrollTo(0,document.body.scrollHeight);
   var tx=document.getElementById('tx'), sd=document.getElementById('sd'), nt=document.getElementById('nt');
@@ -175,13 +178,13 @@ function adminList(){
     app.innerHTML=h+'</main>';
     pushUI();
     document.getElementById('nb').onclick=function(){this.style.display='none';document.getElementById('nbox').style.display='block';document.getElementById('nn').focus();};
-    [].forEach.call(app.querySelectorAll('.list li'),function(li){li.onclick=function(){location.hash=li.getAttribute('data-id');};});
+    [].forEach.call(app.querySelectorAll('.list li'),function(li){li.onclick=function(){if(app.querySelector('.list li.tap'))return;li.classList.add('tap');location.hash=li.getAttribute('data-id');};});
     document.getElementById('nc').onclick=function(){
       var b=this, nr=document.getElementById('nr');
-      b.disabled=true;
+      b.disabled=true;b.textContent='つくっています…';
       api({action:'create',admin:ADMIN,name:document.getElementById('nn').value,email:document.getElementById('ne').value,invite:document.getElementById('ni').checked})
         .then(function(r){nr.innerHTML='<div class="keybox">部屋ができました。<br>'+esc(r.url)+'</div>';setTimeout(adminList,2500);})
-        .catch(function(e){nr.innerHTML='<p class="note">'+esc(e.message==='forbidden'?errText(e):String(e.message))+'</p>';b.disabled=false;});
+        .catch(function(e){nr.innerHTML='<p class="note">'+esc(e.message==='forbidden'?errText(e):String(e.message))+'</p>';b.disabled=false;b.textContent='つくる';});
     };
   }).catch(function(e){center(esc(errText(e)));});
 }
@@ -193,13 +196,14 @@ function adminRoom(id){
       sub:j.room.name+' さん', letters:j.letters, meFrom:'yuwa', youName:j.room.name, draftId:'a_'+id,
       closed:closed, forceBar:false,
       tools:'<div class="tools"><button id="cu">鍵のURLをコピー</button><button id="cs">'+(closed?'部屋を再開する':'やり取りを終了する')+'</button></div>',
-      onBack:function(){location.hash='';},
+      onBack:function(){this.disabled=true;this.textContent='‹ 戻っています…';location.hash='';},
       onSend:function(t){return api({action:'reply',admin:ADMIN,id:id,text:t}).then(function(r){return r.letters;});}
     });
     document.getElementById('cu').onclick=function(){
       var b=this; (navigator.clipboard?navigator.clipboard.writeText(j.url):Promise.reject()).then(function(){b.textContent='コピーしました';}).catch(function(){prompt('このURLをコピーしてね',j.url);});
     };
     document.getElementById('cs').onclick=function(){
+      this.disabled=true;this.textContent='切りかえています…';
       api({action:'status',admin:ADMIN,id:id,status:closed?'open':'closed'}).then(function(){adminRoom(id);});
     };
   }).catch(function(e){center(esc(errText(e))+'<br><br><a href="#" style="color:var(--gold2)">一覧へ</a>');});
