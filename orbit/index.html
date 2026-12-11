@@ -7,6 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ORBIT">
 <title>ORBIT｜桜庭ゆわ</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <style>
 :root{--navy:#060a20;--card:rgba(16,24,62,.8);--gold:#d9b56a;--gold2:#f1dca4;--ivory:#f7f1e3;--tq:#5fd0c6;--tq2:rgba(95,208,198,.35);--tx:#eef0f8;--sub:#b3bad6;--line:rgba(217,181,106,.3)}
 *{box-sizing:border-box}
@@ -58,6 +61,10 @@ main{flex:1;padding:18px 16px 12px}
 .keybox{font-size:13px;word-break:break-all;background:rgba(6,10,32,.9);border:1px dashed var(--tq2);border-radius:10px;padding:10px;margin:10px 0 0;color:var(--ivory)}
 .tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 14px}
 .tools button{font:inherit;font-size:13px;color:var(--gold2);background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 14px;cursor:pointer}
+.push{background:rgba(95,208,198,.08);border:1px solid var(--tq2);border-radius:14px;padding:12px 14px;margin:0 0 18px;font-size:13.5px;line-height:1.8;color:var(--ivory);text-align:center}
+.push b{color:var(--gold2);font-weight:normal}
+.push button{margin-top:8px;font:inherit;font-size:14px;letter-spacing:.1em;color:#0b1030;background:linear-gradient(135deg,#7fe0d6,#3fb3a9);border:0;border-radius:999px;padding:7px 20px;cursor:pointer}
+.push.ok{background:none;border:0;padding:0;font-size:12px;color:var(--sub)}
 </style>
 </head>
 <body>
@@ -76,8 +83,7 @@ var store = {get:function(k){try{return localStorage.getItem(k)}catch(e){return 
 var K = qs.get('k') || '', ADMIN = qs.get('admin') || '';
 if (K) store.set('orbit_k', K); else if (!ADMIN) K = store.get('orbit_k') || '';
 if (ADMIN) store.set('orbit_admin', ADMIN);
-// アドレス欄から鍵を消しておく（ホーム画面に追加しても、鍵は端末に残る）
-if (qs.get('k') || qs.get('admin')) { try { history.replaceState(null, '', location.pathname + location.hash); } catch(e){} }
+// 鍵はアドレスに残す（ホーム画面に追加したとき、アイコンからそのまま部屋に入れるように）
 
 function api(body){
   if (!API) return Promise.reject(new Error('noapi'));
@@ -115,10 +121,11 @@ function chat(opts){
   // opts: title, sub, intro, letters, meFrom, youName, closed, onSend, onBack, tools
   app.innerHTML =
     '<header>'+(opts.onBack?'<button class="back" id="bk">‹ 一覧</button>':'')+'<div class="logo">ORBIT</div><div class="who">'+esc(opts.sub)+'</div></header>'+
-    '<main>'+(opts.tools||'')+(opts.intro?'<p class="intro">'+opts.intro+'</p>':'')+'<div id="ls">'+renderLetters(opts.letters,opts.meFrom,opts.youName)+'</div></main>'+
+    '<main><div id="pushbox"></div>'+(opts.tools||'')+(opts.intro?'<p class="intro">'+opts.intro+'</p>':'')+'<div id="ls">'+renderLetters(opts.letters,opts.meFrom,opts.youName)+'</div></main>'+
     (opts.closed&&!opts.forceBar ? '<div class="closed">この部屋のやり取りは終了しました。<br>14日間、ありがとうございました。</div>'
       : '<p class="note" id="nt"></p><div class="bar"><textarea id="tx" rows="1" placeholder="お便りを書く" maxlength="5000"></textarea><button class="send" id="sd">送る</button></div>');
   if(opts.onBack) document.getElementById('bk').onclick=opts.onBack;
+  pushUI();
   window.scrollTo(0,document.body.scrollHeight);
   var tx=document.getElementById('tx'), sd=document.getElementById('sd'), nt=document.getElementById('nt');
   if(!tx) return;
@@ -143,9 +150,10 @@ function guest(){
   if(!K){center('この部屋に入るには、鍵のついたURLが必要です。<br>メールに届いたURLから開いてください。');return;}
   api({action:'guestLoad',k:K}).then(function(j){
     var name=j.room.name;
+    pushLogin('orbit_'+j.room.id);
     chat({
       sub:name+' さんと、ゆわの部屋',
-      intro:'ここは、あなたとゆわだけの部屋です。<br>書いたお便りは、ほかの誰にも見えません。<br>返事が届いたら、メールでお知らせします。',
+      intro:'ここは、あなたとゆわだけの部屋です。<br>書いたお便りは、ほかの誰にも見えません。<br>返事が届いたら、通知かメールでお知らせします。',
       letters:j.letters, meFrom:'guest', youName:'ゆわ', closed:j.room.status==='closed', draftId:'g',
       onSend:function(t){return api({action:'guestSend',k:K,text:t}).then(function(r){return r.letters;});}
     });
@@ -155,7 +163,7 @@ function guest(){
 // ===== ゆわの部屋 =====
 function adminList(){
   api({action:'rooms',admin:ADMIN}).then(function(j){
-    var h='<header><div class="logo">ORBIT</div><div class="who">ゆわの部屋</div></header><main>';
+    var h='<header><div class="logo">ORBIT</div><div class="who">ゆわの部屋</div></header><main><div id="pushbox"></div>';
     h+='<button class="newbtn" id="nb">✦ 新しい部屋をつくる</button>';
     h+='<div class="box" id="nbox" style="display:none"><h3>✦ 新しい部屋をつくる</h3><input id="nn" placeholder="お名前（例：山田花子）" maxlength="60"><input id="ne" type="email" placeholder="メールアドレス" maxlength="120"><label><input type="checkbox" id="ni" checked style="width:auto;margin:0"> 部屋のURLをメールで送る</label><button class="send" id="nc">つくる</button><div id="nr"></div></div>';
     var item=function(r){return '<li data-id="'+esc(r.id)+'">'+(r.unread?'<span class="dot"></span>':'')+'<span class="n">'+esc(r.name)+'<small>'+(r.last?dlabel(r.last)+' '+hm(r.last):'')+'</small></span>'+(r.status==='closed'?'<span class="tag">終了</span>':'')+'</li>';};
@@ -165,6 +173,7 @@ function adminList(){
     if(open.length) h+='<ul class="list">'+open.map(item).join('')+'</ul>';
     if(done.length) h+='<p class="sec">― 終了した部屋 ―</p><ul class="list done">'+done.map(item).join('')+'</ul>';
     app.innerHTML=h+'</main>';
+    pushUI();
     document.getElementById('nb').onclick=function(){this.style.display='none';document.getElementById('nbox').style.display='block';document.getElementById('nn').focus();};
     [].forEach.call(app.querySelectorAll('.list li'),function(li){li.onclick=function(){location.hash=li.getAttribute('data-id');};});
     document.getElementById('nc').onclick=function(){
@@ -196,6 +205,57 @@ function adminRoom(id){
   }).catch(function(e){center(esc(errText(e))+'<br><br><a href="#" style="color:var(--gold2)">一覧へ</a>');});
 }
 
+// ===== ピコン通知（OneSignal：書き換えノートと同じアプリ） =====
+var OS_APP_ID = 'b8207ab8-a0ab-416b-98b0-69f1e938f88b';
+var osReady = false, pushId = '';
+var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+var isStandalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+function pushInit(){
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  var base = location.pathname.replace(/[^/]*$/, '');
+  window.OneSignalDeferred.push(function(OneSignal){
+    return OneSignal.init({
+      appId: OS_APP_ID,
+      serviceWorkerPath: base.slice(1) + 'OneSignalSDKWorker.js',
+      serviceWorkerParam: { scope: base },
+      notifyButton: { enable: false },
+      welcomeNotification: { disable: true }
+    }).then(function(){
+      osReady = true;
+      OneSignal.Notifications.addEventListener('permissionChange', function(){ pushLink(); pushUI(); });
+      pushLink(); pushUI();
+    }).catch(function(e){ console.log('push', e); });
+  });
+}
+function pushLogin(id){ pushId = id; pushLink(); }
+function pushLink(){
+  if(!osReady || !pushId || !window.OneSignal) return;
+  try { window.OneSignal.login(pushId); } catch(e){ console.log(e); }
+  try {
+    var ps = window.OneSignal.User && window.OneSignal.User.PushSubscription;
+    if ('Notification' in window && Notification.permission==='granted' && ps && !ps.optedIn) ps.optIn();
+  } catch(e){ console.log(e); }
+}
+function pushUI(){
+  var el = document.getElementById('pushbox'); if(!el) return;
+  var you = ADMIN ? 'お便りが届いたら' : 'ゆわからお便りが届いたら';
+  el.className = 'push';
+  if (isIOS && !isStandalone) {
+    el.innerHTML = '<b>📱 ホーム画面に追加すると、'+you+'通知が届きます</b><br>Safariの共有ボタン（□に↑）→「ホーム画面に追加」→ ホーム画面の <b>ORBIT</b> のアイコンから開いてね。';
+    return;
+  }
+  if (!('Notification' in window)) { el.innerHTML = 'この端末では通知が使えないみたい。'+you+'メールでお知らせします。'; return; }
+  var p = Notification.permission;
+  if (p === 'granted') { el.className = 'push ok'; el.innerHTML = '🔔 通知はオンになっています'; return; }
+  if (p === 'denied') { el.innerHTML = '通知がブロックされています。<br>端末の「設定」→「通知」→「ORBIT」から許可してね。'; return; }
+  el.innerHTML = '<b>🔔 '+you+'、通知でお知らせします</b><br><button id="pushbtn">通知をオンにする</button>';
+  document.getElementById('pushbtn').onclick = function(){
+    var ask = (osReady && window.OneSignal) ? window.OneSignal.Notifications.requestPermission() : Notification.requestPermission();
+    Promise.resolve(ask).catch(function(e){console.log(e);}).then(function(){ pushLink(); pushUI(); });
+  };
+}
+pushInit();
+
 function route(){
   var id=location.hash.replace(/^#/,'');
   if(id) adminRoom(id); else adminList();
@@ -203,6 +263,7 @@ function route(){
 
 if (ADMIN || (!K && store.get('orbit_admin') && location.hash!=='#guest')) {
   ADMIN = ADMIN || store.get('orbit_admin');
+  pushLogin('orbit_yuwa');
   window.addEventListener('hashchange',route); route();
 } else {
   guest();
