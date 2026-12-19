@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a24">
+<title>色とことばの処方箋｜Bloom Card</title>
+<style>
+:root{--navy:#090a22;--purple:#1d1240;--lav:#b8a9e0;--lav2:#e6defa;--sub:#a49cc8;--gold:#d9b56a;--gold2:#f3dfa8;--line:rgba(217,181,106,.3);--card:rgba(255,255,255,.045)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--lav2);background:var(--navy);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.04em;line-height:1.9;overflow-x:hidden}
+.sky{position:fixed;inset:0;z-index:-2;background:radial-gradient(800px 520px at 15% -10%,#2e1c5c 0%,transparent 65%),radial-gradient(700px 500px at 100% 100%,#1b1650 0%,transparent 65%),linear-gradient(#090a22,#120d33 60%,#0b0b26)}
+.aurora{position:fixed;inset:-20% -30% auto;height:70%;z-index:-1;pointer-events:none;background:linear-gradient(120deg,transparent 20%,rgba(120,220,210,.07) 38%,rgba(190,140,255,.1) 52%,rgba(240,200,120,.05) 66%,transparent 80%);filter:blur(30px);animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-4%) rotate(-3deg)}to{transform:translateX(4%) rotate(3deg)}}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.st{position:absolute;border-radius:50%;background:#fff;animation:tw var(--d) ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.1}to{opacity:.85}}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 18px 60px}
+header{text-align:center;margin-bottom:26px}
+.orn{font-size:11px;letter-spacing:.45em;color:var(--gold);opacity:.85}
+h1{font-weight:400;font-size:25px;margin:6px 0 2px;color:#fff;text-shadow:0 0 28px rgba(190,140,255,.45);letter-spacing:.12em}
+.hsub{font-size:12px;color:var(--sub);letter-spacing:.2em}
+.hline{width:110px;height:1px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.lead{text-align:center;font-size:14px;color:var(--lav);margin:0 0 22px;line-height:2.1}
+.door{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin-bottom:14px;padding:24px 18px 18px;border-radius:18px;background:var(--card);border:1px solid rgba(255,255,255,.09);color:inherit;font:inherit;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.door:active{transform:scale(.98);border-color:var(--line)}
+.door .ic{flex:0 0 52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.05);border:1px solid rgba(217,181,106,.25)}
+.door b{display:block;font-weight:400;font-size:16.5px;color:#fff;letter-spacing:.08em}
+.door small{display:block;font-size:12px;color:var(--sub);line-height:1.7;margin-top:2px}
+.door .done{position:absolute;top:6px;right:12px;font-size:10.5px;color:var(--gold2);border:1px solid var(--line);border-radius:20px;padding:0 8px;letter-spacing:.1em}
+.door .arr{margin-left:auto;color:var(--gold);opacity:.7}
+.note{text-align:center;font-size:11.5px;color:var(--sub);opacity:.8;margin-top:24px;line-height:2}
+.screen{display:none;animation:fade .5s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.stitle{text-align:center;font-size:19px;color:#fff;letter-spacing:.12em;margin:0}
+.ssub{text-align:center;font-size:12.5px;color:var(--sub);margin:4px 0 20px}
+.steps{display:flex;justify-content:center;gap:8px;margin:0 0 12px}
+.steps i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18)}
+.steps i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.grid{display:grid;gap:9px;margin:0 auto}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr);max-width:330px}
+.back{aspect-ratio:2/3;border-radius:9px;border:1px solid rgba(217,181,106,.35);background:linear-gradient(150deg,#2a1d55,#14123a);background-size:cover;background-position:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);opacity:0;animation:deal .5s ease forwards;transition:transform .25s,opacity .4s,filter .4s;position:relative;overflow:hidden}
+.back:after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);opacity:.55;font-size:15px}
+.back.img:after{display:none}
+.back:active{transform:translateY(-4px)}
+.grid.chosen .back{pointer-events:none;opacity:.15!important;filter:blur(1px)}
+.grid.chosen .back.sel{opacity:1!important;filter:none;transform:translateY(-6px) scale(1.06);box-shadow:0 0 22px rgba(243,223,168,.6)}
+@keyframes deal{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+/* flip */
+.stage{perspective:1200px;width:min(62vw,250px);aspect-ratio:2/3;margin:6px auto 22px}
+.stage.small{width:min(38vw,160px);margin:0}
+.flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+.flip.open{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid rgba(217,181,106,.45);box-shadow:0 10px 36px rgba(0,0,0,.5),0 0 30px rgba(190,140,255,.25);background:linear-gradient(150deg,#2a1d55,#14123a)}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.face.front{transform:rotateY(180deg)}
+.fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:14px;font-size:15px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.pair{display:flex;justify-content:center;gap:14px;margin:6px 0 22px}
+.res{opacity:0;transform:translateY(10px);transition:.7s ease}
+.res.show{opacity:1;transform:none}
+.box{background:var(--card);border:1px solid rgba(217,181,106,.22);border-radius:18px;padding:20px 20px;margin-bottom:14px;position:relative}
+.box:before{content:"";position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(243,223,168,.6),transparent)}
+.lbl{font-size:11px;letter-spacing:.3em;color:var(--gold);margin-bottom:6px}
+.name{font-size:21px;color:#fff;letter-spacing:.08em}
+.kw{font-size:12.5px;color:#8fe0d6;letter-spacing:.12em;margin:2px 0 12px}
+.short{font-size:15.5px;color:#fff;border-left:2px solid var(--line);padding-left:12px;margin:0 0 12px}
+.txt{font-size:14.5px;color:var(--lav2);line-height:2.1;margin:0}
+.big{font-size:17px;color:#fff;line-height:2.1;text-align:center;margin:4px 0}
+.aff{text-align:center;font-size:15px;color:var(--gold2);line-height:2}
+.today{text-align:center;font-size:12.5px;color:var(--sub);margin:4px 0 16px}
+.btn{display:block;width:100%;margin-top:18px;padding:14px;border-radius:40px;border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--lav);font:inherit;font-size:14px;letter-spacing:.15em;cursor:pointer}
+.btn:active{border-color:var(--line);color:var(--gold2)}
+.btn.gold{border-color:rgba(217,181,106,.5);color:var(--gold2);background:linear-gradient(135deg,rgba(217,181,106,.22),rgba(217,181,106,.08))}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="sky"></div><div class="aurora"></div><div id="stars"></div>
+
+<div class="wrap">
+<header>
+  <div class="orn">✦ yuwa Bloom Card ✦</div>
+  <h1>色とことばの処方箋</h1>
+  <div class="hsub">いまの心に、必要なメッセージを</div>
+  <div class="hline"></div>
+</header>
+
+<!-- ホーム -->
+<section class="screen on" id="home">
+  <p class="lead">深呼吸をひとつ。<br>今日の心が呼ばれる扉を、ひらいてみてください。</p>
+  <button class="door" onclick="go('bottle')"><span class="ic">🫧</span><span><b>カラーボトル</b><small>24本の中から、直感で1本を選ぶ</small></span><span class="arr">›</span><span class="done hide" id="d-bottle">今日の1本</span></button>
+  <button class="door" onclick="go('kotoba')"><span class="ic">🌙</span><span><b>ことばカード</b><small>今日のあなたへ届く、ひとことを受け取る</small></span><span class="arr">›</span><span class="done hide" id="d-kotoba">今日の1枚</span></button>
+  <button class="door" onclick="go('rx')"><span class="ic">✨</span><span><b>色とことばの処方箋</b><small>ボトルとことばを1枚ずつ。ゆわからの処方箋が届く</small></span><span class="arr">›</span><span class="done hide" id="d-rx">今日の処方箋</span></button>
+  <p class="note">カードは1日1回。夜中の0時に、また新しく引けます。<br>色やことばは、あなたを決めつけるものではありません。<br>いまの気持ちに気づく、小さなきっかけとして受け取ってね。</p>
+</section>
+
+<!-- カラーボトル -->
+<section class="screen" id="bottle">
+  <h2 class="stitle">カラーボトル</h2>
+  <p class="ssub" id="b-sub">気になる1本に、そっと触れてください</p>
+  <div class="grid g4" id="b-grid"></div>
+  <div id="b-out" class="hide">
+    <div class="stage"><div class="flip" id="b-flip"><div class="face back-face"></div><div class="face front" id="b-front"></div></div></div>
+    <div class="res" id="b-res"></div>
+  </div>
+  <button class="btn" onclick="home()">← 扉の前にもどる</button>
+</section>
+
+<!-- ことばカード -->
+<section class="screen" id="kotoba">
+  <h2 class="stitle">ことばカード</h2>
+  <p class="ssub" id="k-sub">呼ばれた気がする1枚を、そっと選んでください</p>
+  <div class="grid g4" id="k-grid"></div>
+  <div id="k-out" class="hide">
+    <div class="stage"><div class="flip" id="k-flip"><div class="face back-face k"></div><div class="face front" id="k-front"></div></div></div>
+    <div class="res" id="k-res"></div>
+  </div>
+  <button class="btn" onclick="home()">← 扉の前にもどる</button>
+</section>
+
+<!-- 処方箋 -->
+<section class="screen" id="rx">
+  <h2 class="stitle">色とことばの処方箋</h2>
+  <div class="steps"><i id="s1"></i><i id="s2"></i><i id="s3"></i></div>
+  <p class="ssub" id="r-sub"></p>
+  <div class="grid g3" id="r-grid"></div>
+  <div id="r-out" class="hide">
+    <div class="pair">
+      <div class="stage small"><div class="flip" id="rb-flip"><div class="face back-face b"></div><div class="face front" id="rb-front"></div></div></div>
+      <div class="stage small"><div class="flip" id="rk-flip"><div class="face back-face k"></div><div class="face front" id="rk-front"></div></div></div>
+    </div>
+    <div class="res" id="r-res"></div>
+  </div>
+  <button class="btn" onclick="home()">← 扉の前にもどる</button>
+</section>
+</div>
+
+<script src="data.js"></script>
+<script>
+const IMG={
+  bottle:i=>`images/bottles/bottle_${String(i+1).padStart(2,'0')}.webp`,
+  kotoba:i=>`images/kotoba/kotoba_${String(i+1).padStart(2,'0')}.webp`,
+  bback:'images/backs/bottle_back.webp',
+  kback:'images/backs/kotoba_back.webp'
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* 星 */
+(()=>{const c=$('stars');for(let i=0;i<70;i++){const s=document.createElement('div'),z=Math.random()*2+.5;s.className='st';s.style.cssText=`width:${z}px;height:${z}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(1)}s;animation-delay:${(Math.random()*4).toFixed(1)}s`;c.appendChild(s)}})();
+
+/* 裏面画像：読めたら使う */
+const backOK={b:false,k:false};
+function probe(src,key){const im=new Image();im.onload=()=>{backOK[key]=true;applyBacks()};im.src=src}
+probe(IMG.bback,'b');probe(IMG.kback,'k');
+function applyBacks(){
+  document.querySelectorAll('.back-face,.back').forEach(el=>{
+    const k=el.dataset.kind||(el.classList.contains('k')?'k':'b');
+    if(backOK[k]){el.style.backgroundImage=`url(${k==='k'?IMG.kback:IMG.bback})`;el.style.backgroundSize='cover';el.classList.add('img')}
+  });
+}
+
+/* 日本時間の日付（0時切り替え） */
+function today(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10)}
+const KEY='bloomCard.v1';
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');return s.date===today()?s:{date:today()}}catch(e){return{date:today()}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+let S=load();
+
+function rnd(n){return Math.floor(Math.random()*n)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* 画面切り替え */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+function home(){S=load();['bottle','kotoba','rx'].forEach(k=>$('d-'+k).classList.toggle('hide',S[k]==null));show('home')}
+function go(k){S=load();({bottle:openBottle,kotoba:openKotoba,rx:openRx})[k]();show(k)}
+
+/* カードの表 */
+function frontHTML(type,i){
+  const src=type==='b'?IMG.bottle(i):IMG.kotoba(i);
+  const alt=type==='b'?BOTTLES[i].n:KOTOBA[i];
+  return `<img src="${src}" alt="${esc(alt)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fb',textContent:this.alt}))">`;
+}
+
+/* 裏向きのカードを並べる */
+function deal(grid,count,kind,onPick){
+  const g=$(grid);g.innerHTML='';g.classList.remove('chosen');g.classList.remove('hide');
+  for(let i=0;i<count;i++){
+    const d=document.createElement('div');d.className='back';d.dataset.kind=kind;d.style.animationDelay=(i*0.03)+'s';
+    d.onclick=()=>{if(g.classList.contains('chosen'))return;g.classList.add('chosen');d.classList.add('sel');setTimeout(()=>onPick(),650)};
+    g.appendChild(d);
+  }
+  applyBacks();
+}
+function reveal(flipId,resId,delay=250){
+  setTimeout(()=>$(flipId).classList.add('open'),delay);
+  if(resId)setTimeout(()=>$(resId).classList.add('show'),delay+1000);
+}
+const againNote='<p class="today">今日のメッセージは、これでおしまい。<br>夜中の0時に、また新しいカードが待っています。</p>';
+
+/* ① カラーボトル */
+function bottleRes(i){const b=BOTTLES[i];return `
+  <div class="box"><div class="lbl">✦ 今日のボトル</div>
+    <div class="name">${esc(b.n)}</div><div class="kw">${esc(b.k)}</div>
+    <p class="short">${esc(b.s)}</p><p class="txt">${esc(b.d)}</p></div>
+  <div class="box"><div class="lbl" style="text-align:center">✦ 今日のアファメーション</div><div class="aff">${esc(b.a)}</div></div>`}
+function openBottle(){
+  $('b-flip').classList.remove('open');$('b-res').classList.remove('show');
+  if(S.bottle!=null){showBottle(S.bottle,true);return}
+  $('b-sub').textContent='気になる1本に、そっと触れてください';
+  $('b-out').classList.add('hide');
+  const order=shuffle([...Array(24).keys()]);
+  let pick;deal('b-grid',24,'b',()=>{pick=order[[...$('b-grid').children].findIndex(c=>c.classList.contains('sel'))];S.bottle=pick;save(S);showBottle(pick,false)});
+}
+function showBottle(i,already){
+  $('b-grid').classList.add('hide');$('b-out').classList.remove('hide');
+  $('b-sub').textContent=already?'今日あなたが選んだ1本':'あなたが選んだ1本';
+  $('b-front').innerHTML=frontHTML('b',i);
+  $('b-res').innerHTML=bottleRes(i)+againNote;
+  applyBacks();
+  if(already){$('b-flip').classList.add('open');$('b-res').classList.add('show')}else reveal('b-flip','b-res');
+}
+
+/* ② ことばカード */
+function openKotoba(){
+  $('k-flip').classList.remove('open');$('k-res').classList.remove('show');
+  if(S.kotoba!=null){showKotoba(S.kotoba,true);return}
+  $('k-sub').textContent='呼ばれた気がする1枚を、そっと選んでください';
+  $('k-out').classList.add('hide');
+  const order=shuffle([...Array(48).keys()]).slice(0,12);
+  deal('k-grid',12,'k',()=>{const p=order[[...$('k-grid').children].findIndex(c=>c.classList.contains('sel'))];S.kotoba=p;save(S);showKotoba(p,false)});
+}
+function showKotoba(i,already){
+  $('k-grid').classList.add('hide');$('k-out').classList.remove('hide');
+  $('k-sub').textContent=already?'今日あなたが受け取ったことば':'あなたに届いたことば';
+  $('k-front').innerHTML=frontHTML('k',i);
+  $('k-res').innerHTML=`<div class="box"><div class="lbl" style="text-align:center">✦ 今日のことば</div><p class="big">${esc(KOTOBA[i])}</p></div>`+againNote;
+  applyBacks();
+  if(already){$('k-flip').classList.add('open');$('k-res').classList.add('show')}else reveal('k-flip','k-res');
+}
+
+/* ③ 色とことばの処方箋 */
+let RX=null;
+function getRx(){return RX?Promise.resolve(RX):fetch('prescriptions.json').then(r=>r.json()).then(j=>RX=j)}
+function stepDots(n){[1,2,3].forEach(k=>$('s'+k).classList.toggle('on',k<=n))}
+function openRx(){
+  getRx().catch(()=>{});
+  ['rb-flip','rk-flip'].forEach(id=>$(id).classList.remove('open'));$('r-res').classList.remove('show');
+  if(S.rx){showRx(S.rx[0],S.rx[1],true);return}
+  $('r-out').classList.add('hide');
+  stepDots(1);$('r-sub').textContent='STEP 1　裏向きのボトルから、1本を選んでください';
+  const ob=shuffle([...Array(24).keys()]).slice(0,9);
+  deal('r-grid',9,'b',()=>{
+    const b=ob[[...$('r-grid').children].findIndex(c=>c.classList.contains('sel'))];
+    setTimeout(()=>{
+      stepDots(2);$('r-sub').textContent='STEP 2　つぎに、ことばカードを1枚選んでください';
+      const ok=shuffle([...Array(48).keys()]).slice(0,9);
+      deal('r-grid',9,'k',()=>{
+        const k=ok[[...$('r-grid').children].findIndex(c=>c.classList.contains('sel'))];
+        S.rx=[b,k];save(S);showRx(b,k,false);
+      });
+    },300);
+  });
+}
+async function showRx(b,k,already){
+  stepDots(3);
+  $('r-grid').classList.add('hide');$('r-out').classList.remove('hide');
+  $('r-sub').textContent=already?'今日あなたが受け取った処方箋':'ゆわから、今日の処方箋が届きました';
+  $('rb-front').innerHTML=frontHTML('b',b);$('rk-front').innerHTML=frontHTML('k',k);
+  applyBacks();
+  let p=['','',''];
+  try{const j=await getRx();p=j[`${b+1}-${k+1}`]||p}catch(e){}
+  const B=BOTTLES[b];
+  $('r-res').innerHTML=`
+    <div class="box"><div class="lbl">✦ 今日のボトル</div><div class="name">${esc(B.n)}</div><div class="kw">${esc(B.k)}</div><p class="short">${esc(B.s)}</p></div>
+    <div class="box"><div class="lbl">✦ 今日のことば</div><p class="big" style="text-align:left">${esc(KOTOBA[k])}</p></div>
+    <div class="box"><div class="lbl">✦ ゆわからの処方箋</div><p class="txt">${esc(p[0]||'今日のあなたへ、やさしい光を届けます。')}</p></div>
+    <div class="box"><div class="lbl">✦ 今日の小さな一歩</div><p class="txt">${esc(p[1])}</p></div>
+    <div class="box"><div class="lbl" style="text-align:center">✦ 今日のアファメーション</div><div class="aff">${esc(p[2])}</div></div>`+againNote;
+  if(already){$('rb-flip').classList.add('open');$('rk-flip').classList.add('open');$('r-res').classList.add('show')}
+  else{reveal('rb-flip',null,250);reveal('rk-flip','r-res',800)}
+}
+
+home();
+</script>
+</body>
+</html>
