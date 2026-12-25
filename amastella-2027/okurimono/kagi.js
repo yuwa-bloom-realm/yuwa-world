@@ -6,7 +6,7 @@ window.KAGI = (function(){
   async function open(base, k){
     const key = await crypto.subtle.importKey('raw', b64(k.key), 'AES-GCM', false, ['decrypt']);
     async function get(name){
-      const r = await fetch(base + 'hako/' + k.id + '/' + name + '.bin');
+      const r = await fetch(base + 'hako/' + k.id + '/' + name + '.bin', { cache: 'no-cache' });   // 入れ替えたら、すぐ新しいほうを出す
       if (!r.ok) throw new Error('fetch ' + r.status);
       const d = new Uint8Array(await r.arrayBuffer());
       return crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.subarray(0, 12), additionalData: new TextEncoder().encode(name) }, key, d.subarray(12));
