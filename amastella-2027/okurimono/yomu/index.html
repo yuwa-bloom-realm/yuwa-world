@@ -15,7 +15,7 @@
   header a{color:#f1dca4;text-decoration:none;font-size:14px;padding:8px 4px;white-space:nowrap}
   h1{flex:1;min-width:0;margin:0;font-size:15px;font-weight:600;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #no{font-size:13px;color:#c0c7e0;min-width:52px;text-align:right}
-  main{max-width:760px;margin:0 auto;padding:12px 8px calc(40px + env(safe-area-inset-bottom))}
+  main{overflow-anchor:none;max-width:760px;margin:0 auto;padding:12px 8px calc(40px + env(safe-area-inset-bottom))}
   .p{display:block;width:100%;height:auto;margin:0 0 12px;border-radius:6px;background:#1a2553}
   .msg{text-align:center;padding:60px 16px;font-size:15px}
   .foot{text-align:center;padding:18px 0 0}
@@ -30,6 +30,14 @@
 <main id="m"><p class="msg" id="msg" role="status">ひらいています…</p></main>
 <div class="foot" id="foot" hidden><button id="save">PDFを保存する</button><p id="note"></p><a class="back" href="../">贈り物へもどる</a></div>
 <script>
+// いつ、どこから開いても、かならず1ページ目から見せる（指でさわったら、もう動かさない）
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+let touched = false;
+['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(e => addEventListener(e, () => touched = true, { passive: true }));
+const toTop = () => { if (!touched) scrollTo(0, 0); };
+addEventListener('pageshow', e => { if (e.persisted) touched = false; toTop(); setTimeout(toTop, 80); });
+addEventListener('load', toTop);
+addEventListener('hashchange', () => location.reload());
 (async function(){
   const $ = id => document.getElementById(id), k = KAGI.parse(location.hash), g = location.hash.split('.')[2] || '';
   if (k) document.querySelectorAll('.back').forEach(a => a.href = '../?open=1#' + k.tag);
@@ -51,6 +59,7 @@
       $('m').append(im); see.observe(im); now.observe(im);
     });
     $('no').textContent = '1 / ' + b.pages.length; $('foot').hidden = false;
+    toTop(); requestAnimationFrame(toTop); setTimeout(toTop, 150); setTimeout(toTop, 500);
     let file = null;
     $('save').onclick = async () => {
       try {
