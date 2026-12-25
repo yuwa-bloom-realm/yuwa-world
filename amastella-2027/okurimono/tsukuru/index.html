@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>贈り物リンクをつくる（ゆわ用）</title>
+<script src="../common.js"></script>
+<style>
+  *{box-sizing:border-box}[hidden]{display:none !important}
+  body{margin:0;background:#eef3f6;color:#1d2740;font-family:"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;line-height:1.7}
+  main{max-width:520px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:21px;margin:0 0 4px}p{margin:0 0 20px;font-size:14px;color:#4a5674}
+  label{display:block;font-weight:700;font-size:15px;margin-bottom:18px}
+  small{display:block;font-weight:400;font-size:13px;color:#4a5674}
+  input,textarea{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;font-size:16px;font-weight:400;border:1px solid #93a3bd;border-radius:10px;background:#fff;color:inherit}
+  textarea{height:130px;font-size:13px;word-break:break-all}
+  .ng{color:#b3263a;font-weight:400;font-size:13px}
+  button,a.b{display:block;width:100%;padding:14px;margin-top:10px;border:0;border-radius:10px;font:inherit;font-weight:700;font-size:16px;text-align:center;text-decoration:none;background:#17315c;color:#fff;cursor:pointer}
+  a.b{background:#fff;color:#17315c;border:1px solid #17315c}
+</style>
+</head>
+<body><main>
+  <h1>🎁 贈り物リンクをつくる</h1>
+  <p>ゆわ用のページだよ。入れたものはどこにも保存されません。空らんの贈り物は、箱の中に出ません。</p>
+  <label>お名前<small>「さん」は自動でつくよ</small><input id="name" maxlength="30" placeholder="優香"></label>
+  <label>羅針盤のリンク<input id="compass" inputmode="url" placeholder="https://"><span class="ng" hidden></span></label>
+  <label>手紙のリンク<input id="letter" inputmode="url" placeholder="https://"><span class="ng" hidden></span></label>
+  <label>書き換えノートのリンク<small>「受け取りコード」シートのD列</small><input id="app" inputmode="url" placeholder="https://"><span class="ng" hidden></span></label>
+  <button id="make">リンクをつくる</button>
+  <div id="out" hidden>
+    <label style="margin-top:26px">できたリンク<textarea id="url" readonly></textarea></label>
+    <button id="copy">コピーする</button>
+    <a class="b" id="see" target="_blank" rel="noopener">ためしに開く</a>
+  </div>
+</main>
+<script>
+(function(){
+  const $ = id => document.getElementById(id), KEYS = ['compass', 'letter', 'app'];
+  $('make').onclick = () => {
+    const o = { name: $('name').value.trim().replace(/(さん|様|さま)$/, '') }; let ng = false, n = 0;
+    KEYS.forEach(k => {
+      const v = $(k).value.trim(), e = $(k).nextElementSibling; o[k] = v ? OKURI.okUrl(v) : '';
+      e.hidden = !v || !!o[k]; if (o[k]) n++; else if (v) { ng = true; e.textContent = 'このリンクは使えないみたい。https:// から全部入っているか見てみてね。'; }
+    });
+    $('out').hidden = true;
+    if (ng) return;
+    if (!n) { const e = $('compass').nextElementSibling; e.hidden = false; e.textContent = 'リンクを1つは入れてね。'; return; }
+    $('url').value = new URL('../', location.href).href.split('#')[0] + '#' + OKURI.pack(o);
+    $('see').href = $('url').value; $('out').hidden = false; $('copy').textContent = 'コピーする';
+    $('out').scrollIntoView({ behavior: 'smooth' });
+  };
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText($('url').value); $('copy').textContent = 'コピーしました ✓'; }
+    catch (e) { $('url').select(); $('copy').textContent = '長押しでコピーしてね'; }
+  };
+})();
+</script>
+</body></html>
