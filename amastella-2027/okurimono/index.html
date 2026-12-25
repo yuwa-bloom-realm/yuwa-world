@@ -10,6 +10,7 @@
 <meta property="og:title" content="あなたへの贈り物">
 <meta property="og:description" content="リボンを、そっとほどいてみてください。">
 <script src="common.js"></script>
+<script src="kagi.js"></script>
 <script src="ribbon.js"></script>
 <style>
   :root{--navy:#060a20;--gold:#d9b56a;--gold2:#f1dca4;--ivory:#f7f1e3;--tq:#5fd0c6;--tx:#eef0f8;--sub:#c0c7e0}
@@ -91,10 +92,19 @@
 </main>
 
 <script>
-(function(){
+(async function(){
   const $ = id => document.getElementById(id);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const D = OKURI.unpack(location.hash.slice(1)) || { name: '' };
+  const K = KAGI.parse(location.hash);
+  let D = null, lost = false;
+  if (K) {   // 鍵つきの贈り物
+    try {
+      const { box } = await KAGI.open('', K);
+      D = { name: box.name, app: OKURI.okUrl(box.app) };
+      Object.keys(box.books).forEach(g => D[g] = 'yomu/#' + K.tag + '.' + g);
+    } catch (e) { lost = e.name !== 'OperationError'; console.log(e); }
+  } else D = OKURI.unpack(location.hash.slice(1));
+  D = D || { name: '' };
   const who = D.name ? D.name + 'さん' : 'あなた';
   $('to').textContent = who + 'へ';
   $('title').textContent = who + 'への贈り物';
@@ -122,7 +132,7 @@
     a.innerHTML = '<svg class="art" viewBox="0 0 350 150" aria-hidden="true">' + STARS + img + '</svg><div><b>' + t + '</b><span>' + d + '</span><em>' + (D[k] ? b : '準備中') + '</em></div>';
     $('list').append(a);
   });
-  if (!got.length) $('list').innerHTML = '<p class="end">リンクが途中で切れているみたい。ゆわに声をかけてくださいね。</p>';
+  if (!got.length) $('list').innerHTML = '<p class="end">' + (lost ? 'うまく開けませんでした。電波のよいところで、もう一度開いてみてください。' : 'リンクが途中で切れているみたい。ゆわに声をかけてくださいね。') + '</p>';
 
   /* ---- 雪と、はじける光 ---- */
   const cv = $('fx'), cx = cv.getContext('2d');
@@ -208,6 +218,7 @@
     setTimeout(() => { burst(); heavy = 1; if (navigator.vibrate) try { navigator.vibrate(40); } catch (e) {} }, 3810);
     setTimeout(reveal, 4820);
   };
+  if (new URLSearchParams(location.search).has('open')) { heavy = 1; busy = true; reveal(); }   // 本から戻ってきたとき
   $('again').onclick = () => {
     anims.forEach(a => a.cancel()); anims = []; busy = false; pulled = 0; heavy = 0; snow.length = 45;
     document.body.classList.remove('go');

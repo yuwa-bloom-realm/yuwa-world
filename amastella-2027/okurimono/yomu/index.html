@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b1236">
+<title>AMASTELLA 2027</title>
+<script src="../kagi.js"></script>
+<style>
+  *{box-sizing:border-box}[hidden]{display:none !important}
+  body{margin:0;background:#0b1236;color:#eef0f8;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;line-height:1.8;-webkit-text-size-adjust:100%}
+  header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#0b1236;border-bottom:1px solid rgba(217,181,106,.35)}
+  header a{color:#f1dca4;text-decoration:none;font-size:14px;padding:8px 4px;white-space:nowrap}
+  h1{flex:1;min-width:0;margin:0;font-size:15px;font-weight:600;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #no{font-size:13px;color:#c0c7e0;min-width:52px;text-align:right}
+  main{max-width:760px;margin:0 auto;padding:12px 8px calc(40px + env(safe-area-inset-bottom))}
+  .p{display:block;width:100%;height:auto;margin:0 0 12px;border-radius:6px;background:#1a2553}
+  .msg{text-align:center;padding:60px 16px;font-size:15px}
+  .foot{text-align:center;padding:18px 0 0}
+  .foot button,.foot a{display:block;width:100%;max-width:340px;margin:0 auto 12px;padding:13px;border-radius:99px;font:inherit;font-size:15px;text-decoration:none;cursor:pointer}
+  .foot button{border:1px solid #d9b56a;background:none;color:#f1dca4}.foot a{background:#d9b56a;color:#1b1a2c;font-weight:600}
+  .foot p{font-size:13px;color:#c0c7e0;margin:0 0 16px}
+  a:focus-visible,button:focus-visible{outline:2px solid #5fd0c6;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><a class="back" href="../">‹ 贈り物へ</a><h1 id="t"></h1><span id="no"></span></header>
+<main id="m"><p class="msg" id="msg" role="status">ひらいています…</p></main>
+<div class="foot" id="foot" hidden><button id="save">PDFを保存する</button><p id="note"></p><a class="back" href="../">贈り物へもどる</a></div>
+<script>
+(async function(){
+  const $ = id => document.getElementById(id), k = KAGI.parse(location.hash), g = location.hash.split('.')[2] || '';
+  if (k) document.querySelectorAll('.back').forEach(a => a.href = '../?open=1#' + k.tag);
+  try {
+    if (!k) throw new Error('link');
+    const { box, get } = await KAGI.open('../', k), b = box.books[g];
+    if (!b) throw new Error('book');
+    document.title = $('t').textContent = b.title; $('msg').remove();
+    const see = new IntersectionObserver(es => es.forEach(async e => {
+      if (!e.isIntersecting) return; see.unobserve(e.target);
+      const im = e.target;
+      try { im.src = URL.createObjectURL(new Blob([await get(g + '-' + im.dataset.n)], { type: 'image/jpeg' })); }
+      catch (x) { setTimeout(() => see.observe(im), 3000); }
+    }), { rootMargin: '1200px 0px' });
+    const now = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $('no').textContent = e.target.dataset.n + ' / ' + b.pages.length; }), { rootMargin: '-45% 0px -50% 0px' });
+    b.pages.forEach((p, i) => {
+      const im = document.createElement('img');
+      im.className = 'p'; im.width = p.w; im.height = p.h; im.alt = p.text; im.dataset.n = i + 1;
+      $('m').append(im); see.observe(im); now.observe(im);
+    });
+    $('no').textContent = '1 / ' + b.pages.length; $('foot').hidden = false;
+    let file = null;
+    $('save').onclick = async () => {
+      try {
+        if (!file) {
+          $('save').disabled = true; $('save').textContent = '用意しています…';
+          file = new File([await get(g + '-pdf')], b.file, { type: 'application/pdf' });
+          $('save').disabled = false;
+        }
+        const phone = /iphone|ipad|ipod|android/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1;
+        if (phone && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ files: [file] }); $('save').textContent = 'PDFを保存する'; }
+          catch (e) { $('save').textContent = e.name === 'NotAllowedError' ? '準備できました。もう一度タップ' : 'PDFを保存する'; }
+          return;
+        }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = b.file; document.body.append(a); a.click(); a.remove();
+        $('save').textContent = 'PDFを保存する';
+        $('note').textContent = '保存できないときは、このページをSafari（AndroidはChrome）で開いてためしてね。';
+      } catch (e) { $('save').disabled = false; $('save').textContent = 'もう一度ためす'; }
+    };
+  } catch (e) {
+    $('msg').textContent = e.message === 'link' || e.message === 'book' || e.name === 'OperationError'
+      ? 'リンクが途中で切れているみたい。ゆわに声をかけてくださいね。' : 'うまく開けませんでした。電波のよいところで、もう一度開いてみてください。';
+    console.log(e);
+  }
+})();
+</script>
+</body>
+</html>
