@@ -25,7 +25,9 @@
   <p>ゆわ用のページだよ。入れたものはどこにも保存されません。空らんの贈り物は、箱の中に出ません。</p>
   <label>お名前<small>「さん」は自動でつくよ</small><input id="name" maxlength="30" placeholder="優香"></label>
   <label>羅針盤のリンク<input id="compass" inputmode="url" placeholder="https://"><span class="ng" hidden></span></label>
-  <label>手紙のリンク<input id="letter" inputmode="url" placeholder="https://"><span class="ng" hidden></span></label>
+  <label>12の道しるべのリンク<input id="months" inputmode="url" placeholder="https://"><span class="ng" hidden></span></label>
+  <label>手紙『2027年の私へ』のリンク<input id="letter" inputmode="url" placeholder="https://"><span class="ng" hidden></span></label>
+  <label>ゆわからの手紙のリンク<input id="yuwa" inputmode="url" placeholder="https://"><span class="ng" hidden></span></label>
   <label>書き換えノートのリンク<small>「受け取りコード」シートのD列</small><input id="app" inputmode="url" placeholder="https://"><span class="ng" hidden></span></label>
   <button id="make">リンクをつくる</button>
   <div id="out" hidden>
@@ -36,7 +38,7 @@
 </main>
 <script>
 (function(){
-  const $ = id => document.getElementById(id), KEYS = ['compass', 'letter', 'app'];
+  const $ = id => document.getElementById(id), KEYS = OKURI.KEYS;
   $('make').onclick = () => {
     const o = { name: $('name').value.trim().replace(/(さん|様|さま)$/, '') }; let ng = false, n = 0;
     KEYS.forEach(k => {
