@@ -10,6 +10,7 @@
 <meta property="og:title" content="あなたへの贈り物">
 <meta property="og:description" content="リボンを、そっとほどいてみてください。">
 <script src="common.js"></script>
+<script src="ribbon.js"></script>
 <style>
   :root{--navy:#060a20;--gold:#d9b56a;--gold2:#f1dca4;--ivory:#f7f1e3;--tq:#5fd0c6;--tx:#eef0f8;--sub:#c0c7e0}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -18,6 +19,7 @@
   body{color:var(--tx);line-height:1.9;letter-spacing:.04em;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;
     background:var(--navy);overflow-x:hidden;-webkit-text-size-adjust:100%}
   .sky{position:fixed;inset:0;background:radial-gradient(ellipse 90% 55% at 50% 100%,#1d3a63 0%,transparent 70%),linear-gradient(#060a20,#0f1a45)}
+  #rib{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
   #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
   .flash{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 52%,#fffbe9 0%,rgba(255,232,170,.75) 24%,rgba(255,220,140,0) 62%)}
 
@@ -27,13 +29,9 @@
   #box{display:block;width:min(82vw,350px,52vh);margin:10px 0 6px;padding:0;border:0;background:none;cursor:pointer;color:inherit}
   #box:focus-visible{outline:2px solid var(--tq);outline-offset:4px;border-radius:16px}
   #box svg{display:block;width:100%;overflow:visible}
-  #breath{transform-box:view-box;transform-origin:160px 310px;animation:breath 2.6s ease-in-out infinite}
-  .go #breath{animation:none}
   .go #hint,.go #before h1{opacity:0}
   #before h1{transition:opacity .4s}
-  @keyframes breath{50%{transform:scale(1.025,.985)}}
   svg g,svg path,svg rect,svg ellipse{transform-box:view-box}
-  .rb{fill:none;stroke:url(#gold);stroke-linecap:butt;stroke-dasharray:1 1.02;stroke-dashoffset:0}
 
   #after{position:relative;z-index:3;max-width:480px;margin:0 auto;padding:calc(48px + env(safe-area-inset-top)) 20px calc(60px + env(safe-area-inset-bottom))}
   #after .top{text-align:center;margin-bottom:28px}
@@ -56,39 +54,28 @@
 <div class="sky"></div>
 <div class="flash" id="flash"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="rib" aria-hidden="true"></canvas>
 
 <section id="before">
   <h1 id="to"></h1>
   <button id="box" aria-label="プレゼントの箱をあける">
     <svg viewBox="0 0 320 340" aria-hidden="true">
       <defs>
-        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeab9"/><stop offset=".5" stop-color="#dcb667"/><stop offset="1" stop-color="#b98d3e"/></linearGradient>
-        <linearGradient id="goldV" x1="0" x2="1"><stop offset="0" stop-color="#c59a4b"/><stop offset=".45" stop-color="#f8e3aa"/><stop offset="1" stop-color="#bd9143"/></linearGradient>
         <linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="#1c6f78"/><stop offset=".5" stop-color="#2f9b9c"/><stop offset="1" stop-color="#17606b"/></linearGradient>
         <linearGradient id="lidc" x1="0" x2="1"><stop offset="0" stop-color="#25828a"/><stop offset=".5" stop-color="#49b9b4"/><stop offset="1" stop-color="#1f7480"/></linearGradient>
         <radialGradient id="in"><stop offset="0" stop-color="#fffdf0"/><stop offset=".5" stop-color="#ffe59d" stop-opacity=".9"/><stop offset="1" stop-color="#ffe59d" stop-opacity="0"/></radialGradient>
-        <clipPath id="cb"><rect x="146" y="172" width="28" height="138"/></clipPath>
       </defs>
       <ellipse cx="160" cy="312" rx="128" ry="12" fill="#02040f" opacity=".5"/>
-      <g id="breath"><g id="shake">
+      <g><g id="shake">
         <ellipse id="glow" cx="160" cy="172" rx="120" ry="70" fill="url(#in)" opacity="0"/>
         <g id="bodyG">
           <rect x="46" y="168" width="228" height="142" rx="7" fill="url(#body)"/>
           <rect x="46" y="168" width="228" height="16" fill="#0b3a45" opacity=".45"/>
           <g fill="#d8f5ef" opacity=".5"><path id="st" d="M86 214l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><use href="#st" x="146" y="14"/><use href="#st" x="22" y="56"/><use href="#st" x="118" y="62"/></g>
-          <g clip-path="url(#cb)"><rect id="ribBody" x="146" y="172" width="28" height="138" fill="url(#goldV)"/></g>
         </g>
         <g id="lid">
           <rect x="34" y="132" width="252" height="44" rx="8" fill="url(#lidc)"/>
           <rect x="34" y="132" width="252" height="7" rx="4" fill="#a4e5dd" opacity=".5"/>
-          <rect id="ribLid" x="146" y="132" width="28" height="44" fill="url(#goldV)"/>
-        </g>
-        <g id="bow">
-          <path class="rb" id="tailL" pathLength="1" stroke-width="15" d="M156 130C140 142 128 156 108 164C96 169 92 182 80 188"/>
-          <path class="rb" id="tailR" pathLength="1" stroke-width="15" d="M164 130C180 142 192 156 212 164C224 169 228 182 240 188"/>
-          <path class="rb" id="loopL" pathLength="1" stroke-width="18" d="M158 126C126 128 78 126 74 96C71 68 112 62 134 86C146 99 152 112 158 124"/>
-          <path class="rb" id="loopR" pathLength="1" stroke-width="18" d="M162 126C194 128 242 126 246 96C249 68 208 62 186 86C174 99 168 112 162 124"/>
-          <rect id="knot" x="144" y="108" width="32" height="30" rx="10" fill="url(#gold)" stroke="#a87c33" stroke-width="1"/>
         </g>
       </g></g>
     </svg>
@@ -174,7 +161,21 @@
   requestAnimationFrame(draw);
 
   /* ---- 箱をあける ---- */
-  let anims = [], busy = false;
+  let anims = [], busy = false, pulled = 0;
+  const rc = $('rib'), rx = rc.getContext('2d');
+  function ribbon(now){
+    if (!calm) requestAnimationFrame(ribbon);
+    const r = Math.min(devicePixelRatio || 1, 2), w = Math.round(innerWidth * r), h = Math.round(innerHeight * r);
+    if (rc.width !== w || rc.height !== h) { rc.width = w; rc.height = h; }
+    rx.setTransform(1, 0, 0, 1, 0, 0); rx.clearRect(0, 0, w, h);
+    const ms = window.__ms !== undefined ? window.__ms : pulled ? now - pulled : -1;
+    if ($('before').hidden || ms > RIBBON.PULL + 250) return;
+    const b = document.querySelector('#box svg').getBoundingClientRect(), k = b.width / 320 * r;
+    rx.setTransform(k, 0, 0, k, b.left * r + 160 * k, b.top * r + 124 * k);
+    RIBBON.draw(rx, ms, window.__ms !== undefined ? Math.max(0, ms) / 1000 : now / 1000);
+  }
+  requestAnimationFrame(ribbon);
+  if (calm) addEventListener('resize', () => ribbon(0));
   const E = 'cubic-bezier(.45,.05,.35,1)';
   function an(id, frames, delay, dur, easing){
     const x = $(id).animate(frames, { delay, duration: dur, easing: easing || E, fill: 'both' });
@@ -190,30 +191,20 @@
     if (busy) return; busy = true;
     if (calm) { reveal(); return; }
     document.body.classList.add('go');
-    const off = n => ({ strokeDashoffset: n });
-    // 1. リボンのはしが、すーっと引かれて、輪がするするほどける
-    an('tailL', [{ transform: 'none' }, { transform: 'translate(-13px,11px)' }], 0, 1500);
-    an('tailR', [{ transform: 'none' }, { transform: 'translate(13px,11px)' }], 0, 1500);
-    an('loopL', [off(0), off(1.01)], 150, 1450);
-    an('loopR', [off(0), off(1.01)], 350, 1450);
-    an('knot', [{ transform: 'none', opacity: 1 }, { transform: 'translateY(4px) scale(.7)', opacity: 1, offset: .7 }, { transform: 'translateY(8px) scale(.1)', opacity: 0 }], 1350, 600).effect.target.style.transformOrigin = '160px 124px';
-    // 2. ほどけたリボンが、箱からすべり落ちる
-    an('tailL', [{ transform: 'translate(-13px,11px)', opacity: 1 }, { transform: 'translate(-70px,170px) rotate(-24deg)', opacity: 0 }], 1750, 850, 'ease-in');
-    an('tailR', [{ transform: 'translate(13px,11px)', opacity: 1 }, { transform: 'translate(70px,170px) rotate(24deg)', opacity: 0 }], 1850, 850, 'ease-in');
-    an('ribLid', [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], 1800, 280, 'linear').effect.target.style.transformOrigin = '160px 176px';
-    an('ribBody', [{ transform: 'none' }, { transform: 'translateY(140px)' }], 2060, 560, 'ease-in');
+    // 1〜2. リボンのはしが引かれて、するっとほどける（ribbon.js）
+    pulled = performance.now();
     // 3. 箱がカタカタ
-    an('shake', [0, -3, 3, -4, 4, -3, 3, 0].map(d => ({ transform: 'rotate(' + d + 'deg)' })), 2750, 620, 'linear').effect.target.style.transformOrigin = '160px 310px';
-    an('glow', [{ opacity: 0 }, { opacity: 1 }], 2900, 550);
+    an('shake', [0, -3, 3, -4, 4, -3, 3, 0].map(d => ({ transform: 'rotate(' + d + 'deg)' })), 3120, 620, 'linear').effect.target.style.transformOrigin = '160px 310px';
+    an('glow', [{ opacity: 0 }, { opacity: 1 }], 3270, 550);
     // 4. パーン！
-    an('lid', [{ transform: 'none', opacity: 1 }, { transform: 'translate(40px,-210px) rotate(38deg)', opacity: 1, offset: .55 }, { transform: 'translate(90px,-250px) rotate(75deg)', opacity: 0 }], 3400, 950, 'cubic-bezier(.1,.7,.3,1)').effect.target.style.transformOrigin = '160px 154px';
-    $('flash').animate([{ opacity: 0 }, { opacity: 1, offset: .16 }, { opacity: .85, offset: .5 }, { opacity: 0 }], { delay: 3420, duration: 1900 });
-    an('bodyG', [{ opacity: 1 }, { opacity: 0 }], 4000, 500);
-    setTimeout(() => { burst(); heavy = 1; if (navigator.vibrate) try { navigator.vibrate(40); } catch (e) {} }, 3440);
-    setTimeout(reveal, 4450);
+    an('lid', [{ transform: 'none', opacity: 1 }, { transform: 'translate(40px,-210px) rotate(38deg)', opacity: 1, offset: .55 }, { transform: 'translate(90px,-250px) rotate(75deg)', opacity: 0 }], 3770, 950, 'cubic-bezier(.1,.7,.3,1)').effect.target.style.transformOrigin = '160px 154px';
+    $('flash').animate([{ opacity: 0 }, { opacity: 1, offset: .16 }, { opacity: .85, offset: .5 }, { opacity: 0 }], { delay: 3790, duration: 1900 });
+    an('bodyG', [{ opacity: 1 }, { opacity: 0 }], 4370, 500);
+    setTimeout(() => { burst(); heavy = 1; if (navigator.vibrate) try { navigator.vibrate(40); } catch (e) {} }, 3810);
+    setTimeout(reveal, 4820);
   };
   $('again').onclick = () => {
-    anims.forEach(a => a.cancel()); anims = []; busy = false; heavy = 0; snow.length = 45;
+    anims.forEach(a => a.cancel()); anims = []; busy = false; pulled = 0; heavy = 0; snow.length = 45;
     document.body.classList.remove('go');
     $('after').hidden = true; $('before').hidden = false; scrollTo(0, 0); $('box').focus({ preventScroll: true });
   };
